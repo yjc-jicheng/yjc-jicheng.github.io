@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="杨济丞的临床数据分析课程项目。基于 UCI 心力衰竭队列，比较两种 Cox 模型对 90 天死亡风险的预测表现。">
+  <meta name="description" content="杨济丞的临床数据分析课程项目。基于 UCI 心力衰竭队列，比较三种 Cox 模型对 90 天死亡风险的预测表现。">
   <meta name="color-scheme" content="light">
   <title>心力衰竭患者的90天死亡风险预测 · 杨济丞</title>
   <style>
@@ -59,7 +59,7 @@
     .stat { padding: 0 clamp(16px, 3vw, 40px); }
     .stat + .stat { border-left: 1px solid #46706d; }
     .stat dt { font-size: .88rem; color: #d7ebe6; }
-    .stat dd { font: 500 clamp(2rem, 3.6vw, 3.2rem)/1.2 Georgia, serif; margin: 4px 0; }
+    .stat dd:first-of-type { font: 500 clamp(2rem, 3.6vw, 3.2rem)/1.2 Georgia, serif; margin: 4px 0; }
     .stat small { display: block; font-size: .8rem; color: #c6ddd9; }
     section { padding: clamp(36px, 5vw, 64px) 0; }
     section + section { border-top: 1px solid var(--line); }
@@ -68,7 +68,7 @@
     h2 { font: 700 clamp(1.45rem, 2.6vw, 2rem)/1.4 var(--serif); }
     h3 { margin-bottom: 10px; font-size: 1.02rem; }
     .lead { max-width: 53em; margin-bottom: 26px; }
-    .tab-list { gap: 4px 18px; margin: 0 0 14px; border-bottom: 1px solid var(--line); }
+    .tab-list { flex-wrap: wrap; gap: 4px 18px; margin: 0 0 14px; border-bottom: 1px solid var(--line); }
     .tab-list[hidden], [hidden] { display: none; }
     .tab-list button {
       cursor: pointer; color: var(--muted); background: none; border: 0; padding: 10px 2px;
@@ -99,7 +99,7 @@
       .findings { padding: 20px 0; }
       .stat { padding: 0 12px; }
       .stat dt, .stat small { font-size: .78rem; }
-      .stat dd { font-size: clamp(1.45rem, 4.6vw, 2rem); }
+      .stat dd:first-of-type { font-size: clamp(1.45rem, 4.6vw, 2rem); }
       .plot { padding: 6px; }
       .tab-list { gap: 0 12px; }
       .tab-list button { font-size: .875rem; }
@@ -116,7 +116,7 @@
         align-items: center; padding: 10px 0; column-gap: 6px;
       }
       .stat dt { font-size: .86rem; font-weight: 600; }
-      .stat dd { grid-area: 1/2/3/3; font-size: 1.9rem; }
+      .stat dd:first-of-type { grid-area: 1/2/3/3; font-size: 1.9rem; }
       .stat + .stat { border: 0; border-top: 1px solid #46706d; }
       .byline { margin-top: 14px; }
       .section-title { gap: 10px; }
@@ -149,7 +149,7 @@
       <div>
         <p class="kicker">课程项目 · 生存分析</p>
         <h1>心力衰竭患者的<br><em>90</em>天死亡风险预测</h1>
-        <p class="dek">在年龄和性别之外，加入射血分数、血清肌酐和血钠，能否更好地识别短期死亡风险较高的患者？</p>
+        <p class="dek">已知年龄、性别、射血分数和肌酐后，血钠还能提供多少预后信息？</p>
         <p class="byline"><a href="https://yjc-jicheng.github.io/zh/">杨济丞</a><span>UCI 心力衰竭队列</span></p>
       </div>
       <svg class="heart" viewBox="0 0 440 350" aria-hidden="true" fill="none">
@@ -211,17 +211,17 @@
       <div class="stat">
         <dt>队列人数</dt>
         <dd>299</dd>
-        <small>90 天内记录死亡 69 例</small>
+        <dd><small>90 天内记录死亡 69 例</small></dd>
       </div>
       <div class="stat">
-        <dt>扩展模型 · 90 天 AUC</dt>
+        <dt>90 天 AUC · 未加血钠</dt>
+        <dd>0.693</dd>
+        <dd><small>模型 B · 四项指标</small></dd>
+      </div>
+      <div class="stat">
+        <dt>90 天 AUC · 加入血钠</dt>
         <dd>0.686</dd>
-        <small>基础模型 0.633 · 越高越好</small>
-      </div>
-      <div class="stat">
-        <dt>扩展模型 · Brier 分数</dt>
-        <dd>0.1667</dd>
-        <small>基础模型 0.1698 · 越低越好</small>
+        <dd><small>模型 C · 五项指标</small></dd>
       </div>
     </dl>
     <section id="results" aria-labelledby="results-title">
@@ -229,30 +229,38 @@
         <span class="num" aria-hidden="true">01</span>
         <h2 id="results-title">模型表现</h2>
       </div>
-      <p class="lead">加入射血分数、肌酐和血钠后，AUC 提高 0.053，Brier 分数降低 0.0031。两项差值的 95% 区间均包含 0，本队列尚不能证实预测表现有稳定改善。</p>
+      <p class="lead">年龄和性别模型的 AUC 为 0.633。加入射血分数和肌酐后增至 0.693，再加血钠则降至 0.686。最后一步的 Brier 评分从 0.1629 升至 0.1667，预测误差略有增加。</p>
       <div class="tab-list" role="tablist" aria-label="选择分析图" hidden>
         <button type="button" id="roc-tab" role="tab" aria-selected="true" aria-controls="roc">区分度</button>
         <button type="button" id="calibration-tab" role="tab" aria-selected="false" aria-controls="calibration" tabindex="-1">校准度</button>
         <button type="button" id="km-tab" role="tab" aria-selected="false" aria-controls="km" tabindex="-1">肌酐分组</button>
+        <button type="button" id="stability-tab" role="tab" aria-selected="false" aria-controls="stability" tabindex="-1">重复验证</button>
+        <button type="button" id="decision-tab" role="tab" aria-selected="false" aria-controls="decision" tabindex="-1">决策曲线</button>
       </div>
-      <figure id="roc" class="plot" role="tabpanel" aria-labelledby="roc-tab">
-        <a href="roc.png" aria-label="查看两模型 ROC 曲线原图"><img src="roc.png" alt="基础与扩展 Cox 模型的 90 天 ROC 曲线，使用逆删失概率加权。" width="1650" height="1000"></a>
-        <figcaption><strong>能否把风险较高的人排在前面？</strong> 横轴是假阳性率，纵轴是真阳性率。曲线越靠近左上角，模型越能区分在 90 天内死亡的患者和存活至该时点的患者。
-          <br><a class="chart-link" href="roc.png">查看 ROC 原图 ↗</a>
+      <div id="roc" class="plot" role="tabpanel" aria-labelledby="roc-tab"><figure>
+        <a href="roc.png" aria-label="查看三模型 ROC 曲线原图"><img loading="lazy" decoding="async" src="roc.png" alt="三种 Cox 模型的 90 天 ROC 曲线，使用逆删失概率加权。" width="1650" height="1000"></a>
+        <figcaption><strong>区分度。</strong> 模型 A 只用年龄和性别，B 增加射血分数及肌酐，C 再增加血钠。模型 B 和 C 的曲线在多处交叉。血钠对分组的影响取决于采用的风险阈值。<br><a class="chart-link" href="roc.png">查看 ROC 原图 ↗</a>
         </figcaption>
-      </figure>
-      <figure id="calibration" class="plot" role="tabpanel" aria-labelledby="calibration-tab">
-        <a href="calibration.png" aria-label="查看五组校准原图"><img src="calibration.png" alt="按扩展模型预测风险分成五组，比较各组平均预测风险与观察到的 90 天死亡概率。" width="1650" height="1000"></a>
-        <figcaption><strong>预测概率与观察值相差多少？</strong> 按扩展模型给出的风险从低到高分为五组。点在对角线上方表示模型低估了风险，下方表示高估。每组样本有限，应结合不确定性解读。
-          <br><a class="chart-link" href="calibration.png">查看校准原图 ↗</a>
+      </figure></div>
+      <div id="calibration" class="plot" role="tabpanel" aria-labelledby="calibration-tab"><figure>
+        <a href="calibration.png" aria-label="查看五组校准原图"><img loading="lazy" decoding="async" src="calibration.png" alt="按模型 C 预测风险分为五组，比较各组平均预测风险与观察到的 90 天死亡概率。" width="1650" height="1000"></a>
+        <figcaption><strong>校准度。</strong> 模型 C 平均预测风险为 23.8%，全队列观察值为 23.7%。第三组预测 18.6%，观察 27.5%；第四组预测 28.8%，观察 22.3%。两组区间重叠较多。<br><a class="chart-link" href="calibration.png">查看校准原图 ↗</a>
         </figcaption>
-      </figure>
-      <figure id="km" class="plot" role="tabpanel" aria-labelledby="km-tab">
-        <a href="km.png" aria-label="查看按血清肌酐分组的累积死亡概率曲线原图"><img src="km.png" alt="按基线血清肌酐是否超过 1.5 mg/dL 分组，展示随访前 90 天的累积死亡概率。" width="1650" height="1000"></a>
-        <figcaption><strong>肌酐分组的死亡概率如何随时间变化？</strong> 按基线血清肌酐是否超过 1.5 mg/dL 分组，用 1 减去 Kaplan–Meier 生存率估计累积死亡概率。90 天估计值分别为 41.1%（较高组）和 18.7%（较低组）。分组仅用于描述队列，不能据此判断因果关系。预测模型保留肌酐的连续信息。
+      </figure></div>
+      <div id="km" class="plot" role="tabpanel" aria-labelledby="km-tab"><figure>
+        <a href="km.png" aria-label="查看按血清肌酐分组的累积死亡概率曲线原图"><img loading="lazy" decoding="async" src="km.png" alt="按基线血清肌酐是否超过 1.5 mg/dL 分组，展示随访前 90 天的累积死亡概率。" width="1650" height="1000"></a>
+        <figcaption><strong>肌酐分组。</strong> 按基线血清肌酐是否超过 1.5 mg/dL 分组，用 1 减去 Kaplan–Meier 生存率估计累积死亡概率。90 天估计值分别为 41.1%（较高组）和 18.7%（较低组）。两组年龄分布、射血分数和血钠也有差异。预测模型保留肌酐的连续信息。
           <br><a class="chart-link" href="km.png">查看累积死亡概率原图 ↗</a>
         </figcaption>
-      </figure>
+      </figure></div>
+      <div id="stability" class="plot" role="tabpanel" aria-labelledby="stability-tab"><figure>
+        <a href="stability.png" aria-label="重复验证原图"><img loading="lazy" decoding="async" src="stability.png" alt="重复验证：50 次重新分折中，只有 4 次加入血钠后 AUC 更高。按患者重抽样并重新分折、拟合 1,000 次，C 减 B 的 AUC 差值中间 95% 范围为 −0.042 至 0.020。图中点表示中位数。" width="1650" height="1001"></a>
+        <figcaption><strong>重复验证。</strong> 50 次重新分折中，只有 4 次加入血钠后 AUC 更高。按患者重抽样并重新分折、拟合 1,000 次，C 减 B 的 AUC 差值中间 95% 范围为 −0.042 至 0.020。图中点表示中位数。<br><a class="chart-link" href="stability.png">查看原图 ↗</a></figcaption>
+      </figure></div>
+      <div id="decision" class="plot" role="tabpanel" aria-labelledby="decision-tab"><figure>
+        <a href="decision.png" aria-label="决策曲线原图"><img loading="lazy" decoding="async" src="decision.png" alt="决策曲线：若按 25% 的风险阈值安排加强随访，加入血钠后 6 人进入名单、3 人退出。9 人中 7 人存活至第 90 日，2 人提前删失。曲线按假设的误判代价计算，不代表实际减少的死亡人数。" width="1650" height="1001"></a>
+        <figcaption><strong>决策曲线。</strong> 若按 25% 的风险阈值安排加强随访，加入血钠后 6 人进入名单、3 人退出。9 人中 7 人存活至第 90 日，2 人提前删失。曲线按假设的误判代价计算，不代表实际减少的死亡人数。<br><a class="chart-link" href="decision.png">查看原图 ↗</a></figcaption>
+      </figure></div>
     </section>
     <section id="cohort" aria-labelledby="cohort-title">
       <div class="section-title">
@@ -265,15 +273,15 @@
       </div>
       <div class="method">
         <h3>预测变量</h3>
-        <p>基础 Cox 模型使用年龄和性别。扩展模型加入射血分数、血清肌酐和血钠。肌酐按以 2 为底的对数转换。随访时长与死亡标记只用于确定结局，不作为基线预测变量。</p>
+        <p>三个 Cox 模型依次加入年龄和性别、射血分数与肌酐、血钠。肌酐取以 2 为底的对数。模型 B 是为单独考察血钠而补充的探索性比较。随访时长和死亡标记仅用于定义结局、分层和评价。</p>
       </div>
       <div class="method">
         <h3>内部验证</h3>
-        <p>采用一次分层五折交叉验证。每轮用四折拟合，在剩余一折上预测 90 天死亡风险。每名患者的预测都来自未使用其本人记录训练的模型。Cox 模型用 Efron 方法处理同一时间发生的多个事件。</p>
+        <p>三个模型共用同一组五折划分。每次在四折内拟合系数与基线风险，预测余下一折。另做 50 次重复五折验证及 1,000 次患者重抽样。同一人的所有副本始终分在同一折。</p>
       </div>
       <div class="method">
         <h3>模型评估</h3>
-        <p>汇总折外预测后，以逆删失概率加权（IPCW）计算 90 天 AUC 和 Brier 分数。AUC 衡量风险排序的区分度，Brier 分数衡量预测概率与实际结局之间的均方误差。固定折外预测，按患者配对重抽样 2,000 次。AUC 差值区间为 −0.013 至 0.122，Brier 差值区间为 −0.0180 至 0.0121；未计入重新拟合的不确定性。另用分组校准图检查预测概率与观察值是否一致。</p>
+        <p>90 日 AUC、Brier 评分和决策曲线均采用逆删失概率加权。按肌酐分层重估权重后，模型 A、B、C 的 AUC 分别为 0.634、0.698 和 0.691。</p>
       </div>
     </section>
     <section id="limits" aria-labelledby="limits-title">
@@ -283,11 +291,11 @@
       </div>
       <div class="columns">
         <div>
-          <h3>结果适用于哪些人？</h3>
-          <p>这是一个小样本公开队列的内部验证结果。患者构成、医疗条件和治疗方案可能与其他医院不同。需要在独立队列中重新检查区分度和校准度，才能判断模型能否推广。</p>
+          <h3>队列范围</h3>
+          <p>患者来自巴基斯坦费萨拉巴德的两家医院，心功能为 NYHA III 或 IV 级。三种模型均在这一队列内部验证，结果未必适用于病情较轻的患者。</p>
         </div>
         <div>
-          <h3>结果依赖哪些假设？</h3>
+          <h3>模型假设</h3>
           <p>Cox 模型假设各预测变量的风险比随时间保持稳定。若提前结束随访的患者与其余患者存在系统性差异，删失校正仍可能有偏。项目仅用于课程分析，不提供个人诊疗建议。</p>
         </div>
       </div>
