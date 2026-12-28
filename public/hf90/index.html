@@ -144,7 +144,97 @@ dialog p{padding:.6rem 1.35rem 1.2rem;font-size:.94rem}
 }
 @media(max-width:380px){nav{gap:.9rem;font-size:.78rem}.actions{gap:1rem}.primary{padding:.7rem .9rem}.who i{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.art,nav,.actions,.links,.mode,footer{display:none}.dark,.primary,.eyebrow,.by,.stats span,.stats strong small,h1 b{color:#111;background:white}.dark:before{display:none}section,.hero{padding-block:1rem}}h2{text-wrap:balance}@media(max-width:730px){h2{font-size:clamp(1.35rem,6.4vw,1.72rem)}.who i{display:block}}@media(max-width:1050px){.wide{display:none}}</style></head>
+@media print{.art,nav,.actions,.links,.mode,footer{display:none}.dark,.primary,.eyebrow,.by,.stats span,.stats strong small,h1 b{color:#111;background:white}.dark:before{display:none}section,.hero{padding-block:1rem}}h2{text-wrap:balance}@media(max-width:730px){h2{font-size:clamp(1.35rem,6.4vw,1.72rem)}.who i{display:block}}@media(max-width:1050px){.wide{display:none}}
+.hero{--beat:.94s}
+.art img{transform-origin:49% 30%}
+.art:after{content:"";position:absolute;inset:17% 23% 15%;border-radius:50%;opacity:0;border:1px solid var(--glow)}
+@keyframes systole{
+ 0%,100%{transform:none;filter:brightness(1)}
+ 10%{transform:scale(1.026,1.018) rotate(-.4deg);filter:brightness(1.08)}
+ 24%{transform:scale(.902,.937) rotate(1.9deg);filter:brightness(1.21)}
+ 38%{transform:scale(.963,.982) rotate(.2deg);filter:brightness(1.04)}
+ 45%{transform:scale(.944,.966) rotate(.7deg);filter:brightness(1.1)}
+ 69%{transform:scale(1.006,1.004);filter:brightness(1)}
+}
+@keyframes pressure{0%,16%{opacity:0;transform:scale(.85)}26%{opacity:.38}84%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes trace{0%{stroke-dashoffset:122}100%{stroke-dashoffset:0}}
+.beating .art img{animation:systole var(--beat) ease-in-out infinite}
+.beating .art:after{animation:pressure var(--beat) ease-out infinite}
+.beating .sweep{animation:trace var(--beat) linear infinite}
+.beatControl{position:absolute;bottom:5%;right:0;display:flex;gap:.8rem;align-items:center}
+.beatControl svg{width:6rem;color:var(--glow)}
+#beat{display:flex;align-items:center;justify-content:center;gap:.55rem;font-size:.8rem;letter-spacing:.03em;color:#dcf9fa;border:1px solid #3e6877;border-radius:2rem;background:#081c2ed9;min-height:2.55rem;padding:0 1rem}
+#beat:hover{background:#15455c}
+#beat:before{content:"";border-left:.6rem solid var(--glow);border-top:.36rem solid transparent;border-bottom:.36rem solid transparent}
+.beating #beat:before{border:solid var(--glow);border-width:0 .17rem;width:.25rem;height:.72rem}
+@media(max-width:730px){.beatControl{position:relative;justify-content:center;margin:.1rem auto 1.2rem}.beatControl svg{width:5.6rem}}
+@media print{.beatControl{display:none}}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4.5%;margin-top:2.25rem}
+.plot{border-top:2px solid var(--ink);padding-top:1.4rem;min-width:0}
+.plot h3{font-size:clamp(1.1rem,1.55vw,1.36rem);line-height:1.4;margin-bottom:.38rem}
+.plot figcaption{color:var(--ink2);font-size:.93rem;line-height:1.7;margin-top:.85rem}
+.chart{width:100%;display:block;overflow:visible;font:11px var(--sans);color:var(--ink2);user-select:none}
+.chart text{fill:currentColor}
+.chart path{stroke-linejoin:round;stroke-linecap:round}
+#decision,#km{cursor:crosshair;touch-action:pan-y}
+.keys{display:flex;align-items:center;gap:.5rem 1.25rem;min-height:3.7rem;flex-wrap:wrap;font-size:.865rem}
+.keys>*{display:flex;align-items:center;gap:.43rem;font-weight:600}
+.keys>*:before{display:block;content:"";width:.83rem;height:.65rem;border-radius:.14rem;background:var(--tone)}
+.keys button{padding:.35rem 0}
+.keys button[aria-pressed=false]{text-decoration:line-through;color:var(--ink2)}
+.keys button[aria-pressed=false]:before{background:none;box-shadow:inset 0 0 0 1px var(--tone)}
+.bars{display:flex;align-items:stretch;gap:.3rem;aspect-ratio:400/245;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--rule) 25%) left top/100% calc(100% - 2.3rem) no-repeat}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;font-size:.88rem;border-radius:.3rem;padding-top:1.65rem}
+.bar:hover,.bar[aria-pressed=true]{background:#00868110}
+.bar[aria-pressed=true]{box-shadow:inset 0 -3px var(--ocean);font-weight:bold;color:var(--ocean)}
+.bar>div{display:flex;gap:.22rem;align-items:end;justify-content:center;width:100%;height:100%;border-bottom:1px solid #8096a6}
+.bar i{width:26%;border-radius:.17rem .17rem 0 0;background:#657d91}
+.bar i+i{background:var(--ocean);position:relative}
+.bar b{position:absolute;bottom:100%;left:-8%;transform:translateX(-50%);font:600 .86rem/1.8 var(--sans);color:var(--ocean)}
+.bar span{line-height:2.3rem}
+#forest{padding:1rem 0 .5rem}
+.hr{display:grid;align-items:center;grid-template-columns:35% 1fr 25%;gap:.5rem;border-bottom:1px solid var(--rule);font-size:.9rem;min-height:4.7rem}
+.hr small{display:block;line-height:1.5;font-weight:400;color:var(--ink2);font-size:.8rem}
+.hr b:last-child{text-align:right;font-size:1.05rem}
+.hrLine{position:relative;height:100%;background:linear-gradient(to right,transparent calc(50% - .6px),#879bab 50%,transparent calc(50% + .6px))}
+.hrLine:before,.hrLine:after{content:"";position:absolute;top:50%;transform:translateY(-50%);background:var(--tone)}
+.hrLine:before{left:var(--lo);width:var(--len);height:2px}
+.hrLine:after{left:var(--hr);width:.78rem;height:.78rem;border-radius:100%;transform:translate(-50%,-50%)}
+.hrAxis{min-height:2rem;border:0;font-size:.75rem;color:var(--ink2)}
+.hrAxis div{display:flex;justify-content:space-between}
+#whichDay{font-size:1.15rem}
+#kmNote span{display:block}
+#day{margin:.45rem 0}
+.impact{margin:1.5rem 0 .8rem;display:flex;align-items:baseline;gap:.7rem}
+.impact strong{font-size:1.75rem;color:var(--ocean);line-height:1.3}
+.impact span{font-size:.9rem}
+.impact+ .keys{min-height:2.3rem}
+#threshold .scenario{grid-template-columns:1fr 1fr;gap:4.5%}
+@media(max-width:880px){
+ .pair,#threshold .scenario{grid-template-columns:1fr;gap:2rem}
+ .plot,.scenario>div{width:100%;max-width:38rem;margin:auto}
+ .hr{grid-template-columns:33% 1fr 28%}
+}
+@media(max-width:520px){
+ .keys{gap:.8rem;font-size:.8rem}
+ .bar b{font-size:.73rem}
+ .hr{font-size:.84rem}.hr small{font-size:.72rem}
+ .plot figcaption{font-size:.88rem}
+ #threshold .scenario{grid-template-columns:minmax(0,1fr)}
+}
+
+@media(max-width:730px){nav a:last-child{display:none}nav a{white-space:nowrap}nav{gap:clamp(.85rem,3vw,1.4rem)}}
+@media(max-width:365px){nav{font-size:.74rem;gap:.6rem}}
+.bar>div{position:relative}
+.bar b{bottom:var(--labelY);left:50%}
+.impact{margin:0 0 .85rem}
+#cross{margin:0 0 1.35rem}
+#threshold .keys{margin-top:.85rem;min-height:2.9rem}
+#threshold .keys b{font-weight:500;font-size:.85rem;color:var(--ink2);margin-right:auto}
+#threshold .keys b:before{display:none}
+@media(max-width:480px){#threshold .keys{gap:.7rem}#threshold .keys b{font-size:.76rem}}
+</style></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -154,7 +244,7 @@ dialog p{padding:.6rem 1.35rem 1.2rem;font-size:.94rem}
 <div class="wrap">
 <header>
 <a href="#top" class="brand" aria-label="HF90 首页"><svg viewBox="0 0 44 32" aria-hidden="true"><path d="M2 17H10L15 7L21 27L27 3L33 17H42" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><div>HF<span>90</span></div></a>
-<nav aria-label="研究章节"><a href="#models">模型比较</a><a href="#validation">重复验证</a><a href="#threshold">随访模拟</a><a href="#methods">方法与数据</a></nav>
+<nav aria-label="研究章节"><a href="#models">模型比较</a><a href="#validation">重复验证</a><a href="#threshold">随访模拟</a><a href="#cohort">生存分析</a><a href="#methods">数据来源</a></nav>
 <div class="by"><a href="https://yjc-jicheng.github.io/">杨济丞 <svg class="ico" style="transform:rotate(-45deg)" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </header>
 <div class="hero">
@@ -165,7 +255,9 @@ dialog p{padding:.6rem 1.35rem 1.2rem;font-size:.94rem}
 <div class="actions"><a href="#models" class="primary">查看研究结果 <svg class="ico" aria-hidden="true" style="transform:rotate(90deg)"><use href="#arrow"/></svg></a><a href="#threshold" class="outline">模拟随访分组 <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 <div class="art" aria-hidden="true">
 <svg class="reticle" viewBox="0 0 660 540" fill="none" stroke="#2f7082"><circle cx="330" cy="270" r="227" stroke-dasharray="1 8" stroke-width="3"/><circle cx="330" cy="270" r="208" stroke-width=".8"/><path d="M36 270h93m405 0h90M330 26v47m0 395v48M80 96h12m-6 -6v12m469 279h12m-6 -6v12"/></svg>
-<img src="heart.webp" width="1320" height="1080" alt="" role="presentation" fetchpriority="high"></div>
+<img src="heart.webp" width="1320" height="1080" alt="" role="presentation" fetchpriority="high"></div><div class="beatControl">
+<svg viewBox="0 0 126 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path id="pulse" pathLength="100" d="M1 18h12q5-9 10 0h7l4 4 5-20 5 28 5-12h12q9-14 18 0h45" opacity=".45"/><path class="sweep" pathLength="100" stroke-dasharray="22 100" d="M1 18h12q5-9 10 0h7l4 4 5-20 5 28 5-12h12q9-14 18 0h45"/></svg>
+<button id="beat" type="button">播放心跳</button></div>
 </div>
 
 <div class="stats">
@@ -187,7 +279,15 @@ dialog p{padding:.6rem 1.35rem 1.2rem;font-size:.94rem}
 <div class="model" style="--series:var(--blue)"><div class="who"><i>C</i><div><b>再加入血钠</b><small>B + 血清钠</small></div></div><div class="scale" aria-hidden="true"></div><strong>0.686</strong></div>
 </div></div>
 <p class="hint">圆点是固定五折验证的结果，横线是按患者重抽样并重新拟合 1,000 次所得的中间 95% 范围。模型 B 是为单独评估血钠而补充的探索性比较。</p>
-<div class="links"><a class="link" href="roc.png" data-chart="roc" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#zoom"/></svg>90 天 ROC 曲线</a> <a class="link" href="calibration.png" data-chart="calibration" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#zoom"/></svg>模型 C 校准图</a></div>
+<div class="pair">
+<figure class="plot"><h3>能分清风险高低吗？</h3><p class="hint">90 天 ROC 曲线 · 越靠近左上角，区分度越好</p>
+<div class="keys" role="group" aria-label="选择要显示的 ROC 曲线"><button aria-pressed="true" style="--tone:#526778">A &nbsp;0.633</button><button aria-pressed="true" style="--tone:var(--ocean)">B &nbsp;0.693</button><button aria-pressed="true" style="--tone:var(--blue)">C &nbsp;0.686</button></div>
+<svg class="chart" viewBox="0 0 400 245" id="roc" role="img" aria-label="A、B、C 的 ROC 曲线，B 和 C 多处交叉。"></svg>
+<figcaption>虚线表示随机排序。点选模型名称可单独隐藏或显示曲线，比较同一假阳性率下的敏感度。</figcaption><a class="link" href="roc.png" data-chart="roc" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#zoom"/></svg>90 天 ROC 曲线</a></figure>
+<figure class="plot"><h3>预测概率和实际相差多少？</h3><p class="hint">模型 C · 按预测风险从低到高分为五组</p>
+<div class="keys"><span style="--tone:#657d91">平均预测</span><span style="--tone:var(--ocean)">实际观察</span></div>
+<div class="bars" role="group" aria-label="选择风险组查看校准数据"></div>
+<figcaption id="calNote" aria-live="polite"></figcaption><a class="link" href="calibration.png" data-chart="calibration" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#zoom"/></svg>模型 C 校准图</a></figure></div>
 </section>
 <section id="validation" class="tint"><div class="wrap split">
 <div><div class="kicker">02 &nbsp; 重复验证</div><h2>换一种分组，结论会变吗？</h2>
@@ -205,22 +305,38 @@ dialog p{padding:.6rem 1.35rem 1.2rem;font-size:.94rem}
 <div><div class="slider"><label for="cut">90 天死亡风险阈值</label><output for="cut" id="pct">25%</output></div>
 <input type="range" id="cut" min="10" max="40" step="1" value="25">
 <div class="presets" aria-label="常用阈值" role="group"><button>10%</button><button>15%</button><button>20%</button><button>25%</button><button>30%</button><button>35%</button><button>40%</button></div>
-<p id="cross" aria-live="polite"></p>
-<div class="links"><a class="link" href="decision.png" data-chart="decision" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#zoom"/></svg>决策曲线</a></div></div>
-<div><table aria-label="两种模型的随访名单和预测表现"><thead><tr><th scope="col">指标</th><th scope="col">B · 未加血钠</th><th scope="col">C · 加入血钠</th></tr></thead>
+<div class="keys"><b>每百人净获益</b><span style="--tone:var(--ocean)">B · 未加血钠</span><span style="--tone:var(--blue)">C · 加入血钠</span></div>
+<svg id="decision" viewBox="0 0 400 225" class="chart" role="img" aria-label="每百人净获益随风险阈值的变化，直接拖动曲线上的标记也可以调整阈值。"></svg>
+<p class="hint" id="netNote"></p>
+</div>
+<div><div class="impact"><strong id="counts"></strong><span>随访名单 · B → C</span></div><p id="cross" aria-live="polite"></p><table aria-label="两种模型的随访名单和预测表现"><thead><tr><th scope="col">指标</th><th scope="col">B · 未加血钠</th><th scope="col">C · 加入血钠</th></tr></thead>
 <tbody><tr><th scope="row">随访人数</th><td>103</td><td>106</td></tr>
 <tr><th scope="row">敏感度</th><td>55.0%</td><td>55.0%</td></tr>
 <tr><th scope="row">特异度</th><td>71.1%</td><td>69.5%</td></tr>
 <tr><th scope="row">每百人净获益</th><td>5.71</td><td>5.30</td></tr></tbody></table>
-<p class="hint foot">人数按实际记录计数，其他指标校正了提前删失的影响。净获益按阈值权衡漏判和误判，不代表随访能减少多少例死亡。</p></div>
+<p class="hint foot">人数按实际记录计数，其他指标校正了提前删失的影响。净获益按阈值权衡漏判和误判，不代表随访能减少多少例死亡。</p><div class="links"><a class="link" href="decision.png" data-chart="decision" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#zoom"/></svg>决策曲线</a></div></div>
 </div></section>
-<section id="methods" class="tint"><div class="wrap split methods">
-<div><div class="kicker">04 &nbsp; 方法与数据</div><h2>这 299 人来自哪里？</h2>
+<section class="wrap" id="cohort">
+<div class="kicker">04 &nbsp; 生存分析</div><h2>两组患者的死亡风险何时开始分开？</h2>
+<p class="intro">基线肌酐高于 1.5 mg/dL 的 67 人中，90 天累计死亡概率为 41.1%；其余 232 人为 18.7%。这是未调整的组间比较，两组的年龄分布、射血分数和血钠也不同。</p>
+<div class="pair">
+<figure class="plot"><h3>随访期间的累计死亡概率</h3><p class="hint">Kaplan–Meier 估计 · 阴影为逐日 95% 置信区间</p>
+<div class="keys"><span style="--tone:var(--ocean)">肌酐 ≤ 1.5</span><span style="--tone:#ba4c22">肌酐 &gt; 1.5 mg/dL</span></div>
+<svg id="km" class="chart" viewBox="0 0 400 230" role="img" aria-label="两组累计死亡概率随随访天数变化的阶梯曲线"></svg>
+<div class="slider"><label for="day">查看随访日</label><output id="whichDay" for="day">第 90 天</output></div>
+<input id="day" type="range" min="0" max="90" value="90">
+<figcaption id="kmNote" aria-live="polite"></figcaption><a class="link" href="km.png" data-chart="km" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#zoom"/></svg>按肌酐分组的死亡曲线</a></figure>
+<figure class="plot"><h3>调整其他指标后的风险比</h3>
+<p class="hint">五变量 Cox 模型 · 点为风险比，线段为 95% 置信区间</p>
+<div id="forest"></div>
+<figcaption>竖线表示风险比为 1。调整其余四项指标后，肌酐翻倍对应的风险比为 1.64；血钠每升高 5 mEq/L 对应的风险比为 0.86，置信区间跨过 1。</figcaption>
+</figure></div></section><section id="methods" class="tint"><div class="wrap split methods">
+<div><div class="kicker">05 &nbsp; 方法与数据</div><h2>这 299 人来自哪里？</h2>
 <p>患者来自巴基斯坦费萨拉巴德的两家医院，均有左室收缩功能障碍，心功能为 NYHA III 或 IV 级。</p>
 <div class="refs"><a href="https://doi.org/10.24432/C5Z89R">UCI 原始数据 ↗</a><a href="https://doi.org/10.1371/journal.pone.0181001">原始队列研究 ↗</a></div></div>
 <div>
 <details open><summary>如何处理随访不足 90 天的患者？</summary>
-<p>69 人在 90 天内死亡，187 人已知存活至第 90 天，另有 43 人提前结束随访。后者保留到末次观察日，之后退出风险集。用 Kaplan–Meier 法估计的 90 天累计死亡概率为 23.7%（95% 置信区间 19.2% 至 29.1%）。</p><a class="link" href="km.png" data-chart="km" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#zoom"/></svg>按肌酐分组的死亡曲线</a></details>
+<p>69 人在 90 天内死亡，187 人已知存活至第 90 天，另有 43 人提前结束随访。后者保留到末次观察日，之后退出风险集。用 Kaplan–Meier 法估计的 90 天累计死亡概率为 23.7%（95% 置信区间 19.2% 至 29.1%）。</p></details>
 <details><summary>三个模型如何训练和验证？</summary>
 <p>三个 Cox 模型使用相同的分层五折划分。每一轮用四折估计系数和基线风险，预测余下一折。肌酐取以 2 为底的对数。按患者重抽样时，同一人的所有副本始终在同一折。90 天 AUC、Brier 评分与净获益均采用逆删失概率加权。</p></details>
 <details><summary>这些结果能用于临床决策吗？</summary><p>研究只做了内部验证，只有 69 例死亡。结果不能直接推广到病情较轻的人群，也不能据此判断是否需要检测血钠。模拟中的阈值用于比较模型，不是临床建议。</p></details>
@@ -231,6 +347,97 @@ dialog p{padding:.6rem 1.35rem 1.2rem;font-size:.94rem}
 <script>
 const charts={"roc":["90 天 ROC 曲线","三种模型使用相同的五折划分。B 与 C 的曲线在多处交叉，加入血钠后的差异随阈值而变。"],"calibration":["模型 C 校准图","预测风险最高的五分之一患者中，平均预测死亡风险为 52.8%，实际观察值为 47.8%。竖线表示 95% 置信区间。"],"stability":["AUC 差值分布","绿色线段反映 50 次重分折的第 5 至 95 百分位数，红色线段反映按患者重抽样 1,000 次的第 2.5 至 97.5 百分位数。"],"decision":["决策曲线","曲线越高，表示对应阈值下的净获益越大。灰线为全员随访，水平零线为无人随访。"],"km":["按肌酐分组的死亡曲线","肌酐高于 1.5 mg/dL 的 67 人中，90 天累计死亡概率为 41.1%；其余 232 人为 18.7%。阴影表示 95% 置信区间。"]},scores=[[[0.6333383,0.5172518,0.7133451],[0.6933732,0.5918275,0.7737557],[0.6861123,0.5748058,0.7658112]],[[0.1698386,0.1453572,0.1993198],[0.1628828,0.1358075,0.1967056],[0.1666893,0.1389808,0.2027036]]],crossings=[[2,7,2,6,1,[233,"91.4%","25.7%","15.40"],[228,"88.6%","26.7%","14.82"]],[3,4,1,6,0,[218,"88.6%","30.5%","14.47"],[217,"87.2%","30.5%","14.14"]],[3,5,0,6,2,[211,"87.2%","33.2%","13.74"],[209,"87.2%","34.2%","13.85"]],[2,5,1,6,0,[199,"87.2%","37.4%","13.56"],[196,"85.7%","38.5%","13.34"]],[8,7,6,6,3,[183,"77.2%","41.7%","11.07"],[184,"85.7%","42.8%","13.24"]],[5,3,3,4,1,[175,"75.7%","44.4%","10.48"],[177,"80.0%","44.4%","11.50"]],[5,5,2,8,0,[172,"75.7%","45.5%","10.04"],[172,"78.6%","46.5%","10.87"]],[6,5,2,8,1,[163,"74.3%","49.2%","9.69"],[164,"74.3%","49.2%","9.69"]],[5,6,0,8,3,[158,"72.8%","50.8%","9.05"],[157,"72.8%","51.9%","9.23"]],[7,9,4,9,3,[150,"69.7%","52.9%","8.11"],[148,"67.0%","53.5%","7.59"]],[7,13,6,10,4,[142,"67.9%","56.7%","7.87"],[136,"62.5%","57.8%","6.77"]],[7,9,4,7,5,[133,"63.6%","59.9%","6.97"],[131,"61.0%","59.4%","6.24"]],[4,7,2,6,3,[125,"60.7%","62.6%","6.35"],[122,"61.0%","63.6%","6.66"]],[5,5,2,6,2,[116,"57.8%","65.8%","5.93"],[116,"58.1%","65.8%","6.00"]],[5,7,1,8,3,[110,"55.0%","67.9%","5.32"],[108,"56.7%","69.0%","5.99"]],[6,3,0,7,2,[103,"55.0%","71.1%","5.71"],[106,"55.0%","69.5%","5.30"]],[6,4,1,8,1,[99,"55.0%","73.3%","5.89"],[101,"53.6%","71.1%","4.98"]],[6,4,2,7,1,[96,"53.6%","74.3%","5.47"],[98,"53.6%","72.7%","5.02"]],[5,5,3,7,0,[90,"53.6%","75.9%","5.57"],[90,"52.1%","75.4%","5.06"]],[7,6,4,9,0,[86,"50.7%","77.0%","4.88"],[87,"50.6%","76.5%","4.68"]],[6,7,4,9,0,[84,"50.7%","78.1%","4.88"],[83,"47.7%","77.5%","3.98"]],[4,7,3,7,1,[82,"50.7%","79.1%","4.90"],[79,"46.3%","78.6%","3.66"]],[5,5,2,8,0,[77,"49.3%","80.7%","4.79"],[77,"46.3%","79.7%","3.70"]],[4,4,3,5,0,[72,"49.3%","83.4%","5.47"],[72,"44.9%","81.8%","3.82"]],[5,4,3,6,0,[70,"47.8%","84.0%","5.03"],[71,"43.4%","81.8%","3.17"]],[6,5,3,6,2,[66,"47.8%","85.6%","5.41"],[67,"43.4%","83.4%","3.50"]],[6,5,3,5,3,[64,"47.8%","86.6%","5.60"],[65,"43.4%","84.0%","3.43"]],[7,5,4,6,2,[59,"43.3%","86.6%","4.29"],[61,"40.4%","84.5%","2.65"]],[6,8,4,6,4,[58,"41.9%","86.6%","3.69"],[56,"39.0%","85.6%","2.51"]],[4,7,3,5,3,[55,"39.0%","86.6%","2.75"],[52,"37.6%","87.2%","2.67"]],[5,12,7,8,2,[52,"37.6%","87.7%","2.66"],[45,"33.2%","88.8%","2.18"]]];
 const el=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const results={"km":[[[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.00431,0.00061,0.0302],[0.00862,0.00216,0.03403],[0.00862,0.00216,0.03403],[0.00862,0.00216,0.03403],[0.02586,0.0117,0.05666],[0.03448,0.0174,0.06777],[0.03448,0.0174,0.06777],[0.03881,0.02039,0.07326],[0.04747,0.02657,0.08408],[0.0518,0.02975,0.08942],[0.0518,0.02975,0.08942],[0.0518,0.02975,0.08942],[0.0518,0.02975,0.08942],[0.0518,0.02975,0.08942],[0.05615,0.033,0.09474],[0.05615,0.033,0.09474],[0.05615,0.033,0.09474],[0.05615,0.033,0.09474],[0.06052,0.03629,0.10006],[0.06052,0.03629,0.10006],[0.06926,0.04301,0.11057],[0.06926,0.04301,0.11057],[0.07363,0.04642,0.11578],[0.078,0.04987,0.12096],[0.08678,0.05687,0.13129],[0.08678,0.05687,0.13129],[0.09117,0.06041,0.13641],[0.09995,0.06757,0.14659],[0.09995,0.06757,0.14659],[0.09995,0.06757,0.14659],[0.09995,0.06757,0.14659],[0.09995,0.06757,0.14659],[0.10436,0.07119,0.15168],[0.10436,0.07119,0.15168],[0.10878,0.07484,0.15674],[0.10878,0.07484,0.15674],[0.11319,0.07851,0.16179],[0.12201,0.08589,0.17183],[0.12642,0.08961,0.17682],[0.12642,0.08961,0.17682],[0.12642,0.08961,0.17682],[0.12642,0.08961,0.17682],[0.12642,0.08961,0.17682],[0.12642,0.08961,0.17682],[0.12642,0.08961,0.17682],[0.12642,0.08961,0.17682],[0.12642,0.08961,0.17682],[0.12642,0.08961,0.17682],[0.12642,0.08961,0.17682],[0.13086,0.09337,0.18182],[0.13086,0.09337,0.18182],[0.13086,0.09337,0.18182],[0.13086,0.09337,0.18182],[0.13529,0.09713,0.18681],[0.13973,0.10092,0.19179],[0.14418,0.10473,0.19678],[0.14418,0.10473,0.19678],[0.14418,0.10473,0.19678],[0.14418,0.10473,0.19678],[0.15315,0.11244,0.20678],[0.15763,0.11631,0.21176],[0.15763,0.11631,0.21176],[0.15763,0.11631,0.21176],[0.15763,0.11631,0.21176],[0.15763,0.11631,0.21176],[0.15763,0.11631,0.21176],[0.16216,0.12024,0.21678],[0.17126,0.12816,0.22687],[0.17126,0.12816,0.22687],[0.17126,0.12816,0.22687],[0.17126,0.12816,0.22687],[0.17126,0.12816,0.22687],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.17594,0.13223,0.23206],[0.18665,0.14139,0.2442]],[[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0],[0.01493,0.00212,0.10126],[0.01493,0.00212,0.10126],[0.01493,0.00212,0.10126],[0.02985,0.00755,0.11413],[0.0597,0.02284,0.15129],[0.0597,0.02284,0.15129],[0.08955,0.04126,0.18852],[0.08955,0.04126,0.18852],[0.08955,0.04126,0.18852],[0.08955,0.04126,0.18852],[0.08955,0.04126,0.18852],[0.10448,0.05123,0.2067],[0.10448,0.05123,0.2067],[0.10448,0.05123,0.2067],[0.10448,0.05123,0.2067],[0.10448,0.05123,0.2067],[0.1194,0.06158,0.2246],[0.1194,0.06158,0.2246],[0.1194,0.06158,0.2246],[0.14925,0.08324,0.25964],[0.14925,0.08324,0.25964],[0.14925,0.08324,0.25964],[0.16418,0.09447,0.27682],[0.1791,0.10594,0.29379],[0.19403,0.11761,0.31057],[0.19403,0.11761,0.31057],[0.22388,0.14152,0.34359],[0.2391,0.15391,0.3603],[0.2391,0.15391,0.3603],[0.2391,0.15391,0.3603],[0.2391,0.15391,0.3603],[0.25432,0.16647,0.37683],[0.25432,0.16647,0.37683],[0.25432,0.16647,0.37683],[0.25432,0.16647,0.37683],[0.25432,0.16647,0.37683],[0.25432,0.16647,0.37683],[0.26953,0.17919,0.3932],[0.26953,0.17919,0.3932],[0.28475,0.19205,0.40942],[0.28475,0.19205,0.40942],[0.29997,0.20505,0.4255],[0.29997,0.20505,0.4255],[0.29997,0.20505,0.4255],[0.29997,0.20505,0.4255],[0.29997,0.20505,0.4255],[0.31519,0.21818,0.44144],[0.31519,0.21818,0.44144],[0.31519,0.21818,0.44144],[0.31519,0.21818,0.44144],[0.31519,0.21818,0.44144],[0.31519,0.21818,0.44144],[0.31519,0.21818,0.44144],[0.31519,0.21818,0.44144],[0.31519,0.21818,0.44144],[0.31519,0.21818,0.44144],[0.33075,0.23169,0.45771],[0.33075,0.23169,0.45771],[0.33075,0.23169,0.45771],[0.33075,0.23169,0.45771],[0.34632,0.24532,0.47383],[0.34632,0.24532,0.47383],[0.34632,0.24532,0.47383],[0.36188,0.25908,0.48982],[0.36188,0.25908,0.48982],[0.36188,0.25908,0.48982],[0.36188,0.25908,0.48982],[0.36188,0.25908,0.48982],[0.36188,0.25908,0.48982],[0.36188,0.25908,0.48982],[0.36188,0.25908,0.48982],[0.36188,0.25908,0.48982],[0.36188,0.25908,0.48982],[0.37783,0.27324,0.50618],[0.37783,0.27324,0.50618],[0.37783,0.27324,0.50618],[0.37783,0.27324,0.50618],[0.37783,0.27324,0.50618],[0.39421,0.28782,0.52294],[0.39421,0.28782,0.52294],[0.39421,0.28782,0.52294],[0.39421,0.28782,0.52294],[0.39421,0.28782,0.52294],[0.39421,0.28782,0.52294],[0.41103,0.30286,0.54013],[0.41103,0.30286,0.54013],[0.41103,0.30286,0.54013]]],"cal":[[59,0.06588,0.08569,0.03658,0.19376],[60,0.11775,0.11813,0.05813,0.23192],[60,0.18603,0.27483,0.17812,0.4093],[60,0.28817,0.2229,0.13574,0.35334],[60,0.52756,0.47833,0.35949,0.61344]],"roc":[[[0.0,0.0],[0.0,0.01424],[0.0,0.02849],[0.0,0.0429],[0.00535,0.0429],[0.00535,0.0572],[0.00535,0.07129],[0.0107,0.07129],[0.0107,0.08543],[0.01604,0.10022],[0.02139,0.13165],[0.02674,0.13165],[0.02674,0.14589],[0.03209,0.14589],[0.03209,0.1603],[0.03209,0.17444],[0.03743,0.17444],[0.03743,0.18874],[0.04813,0.18874],[0.04813,0.20284],[0.05348,0.20284],[0.05348,0.21708],[0.06417,0.21708],[0.06417,0.23133],[0.07487,0.23133],[0.08021,0.23133],[0.08556,0.23133],[0.09091,0.24542],[0.09626,0.2736],[0.12299,0.2736],[0.12834,0.29079],[0.13369,0.29079],[0.14439,0.31939],[0.15508,0.31939],[0.15508,0.33404],[0.16578,0.3487],[0.17112,0.3487],[0.17647,0.36299],[0.17647,0.37982],[0.17647,0.39435],[0.20321,0.39435],[0.20856,0.40876],[0.2139,0.42312],[0.22995,0.42312],[0.22995,0.43797],[0.22995,0.45238],[0.24064,0.45238],[0.26203,0.48076],[0.27807,0.48076],[0.27807,0.49491],[0.28877,0.49491],[0.28877,0.50915],[0.29412,0.52381],[0.30481,0.52381],[0.31016,0.5379],[0.31551,0.5379],[0.3262,0.55199],[0.33155,0.55199],[0.34225,0.55199],[0.34759,0.55199],[0.35829,0.55199],[0.37433,0.55199],[0.37968,0.55199],[0.38503,0.56784],[0.38503,0.5831],[0.40642,0.5831],[0.40642,0.59719],[0.42246,0.59719],[0.43316,0.62675],[0.44385,0.64084],[0.4492,0.64084],[0.45989,0.64084],[0.46524,0.66991],[0.48128,0.66991],[0.50267,0.68476],[0.50802,0.68476],[0.50802,0.69911],[0.51337,0.69911],[0.54545,0.69911],[0.5508,0.69911],[0.5508,0.7132],[0.55615,0.7132],[0.5615,0.7132],[0.5615,0.72761],[0.56684,0.72761],[0.58824,0.72761],[0.59358,0.72761],[0.59893,0.74186],[0.59893,0.75627],[0.59893,0.78509],[0.60428,0.78509],[0.62032,0.78509],[0.62567,0.78509],[0.63636,0.79918],[0.64706,0.79918],[0.65241,0.79918],[0.6738,0.79918],[0.67914,0.79918],[0.68984,0.79918],[0.71123,0.79918],[0.72193,0.79918],[0.73797,0.79918],[0.74866,0.81343],[0.75936,0.81343],[0.78075,0.82752],[0.7861,0.82752],[0.7861,0.84193],[0.80214,0.84193],[0.81283,0.85628],[0.82353,0.85628],[0.83422,0.87038],[0.84492,0.88479],[0.84492,0.89932],[0.87166,0.89932],[0.88235,0.89932],[0.8877,0.91385],[0.89305,0.91385],[0.90374,0.91385],[0.90374,0.92838],[0.90909,0.92838],[0.90909,0.94252],[0.92513,0.94252],[0.93048,0.94252],[0.93583,0.95661],[0.94118,0.95661],[0.94652,0.98535],[0.96791,0.98535],[0.9893,0.98535],[0.9893,1.0],[1.0,1.0]],[[0.0,0.0],[0.0,0.01409],[0.0,0.0285],[0.00535,0.0285],[0.00535,0.04291],[0.00535,0.05716],[0.00535,0.07125],[0.0107,0.07125],[0.0107,0.08534],[0.0107,0.09959],[0.0107,0.11424],[0.0107,0.12834],[0.02139,0.12834],[0.02139,0.14258],[0.02674,0.14258],[0.02674,0.15682],[0.02674,0.17118],[0.02674,0.18527],[0.02674,0.20053],[0.04278,0.20053],[0.04278,0.21462],[0.06952,0.21462],[0.06952,0.22915],[0.06952,0.24598],[0.06952,0.26023],[0.07487,0.26023],[0.08021,0.26023],[0.08021,0.27437],[0.08021,0.28867],[0.08556,0.28867],[0.08556,0.30291],[0.09091,0.30291],[0.09091,0.31721],[0.09091,0.33187],[0.09626,0.33187],[0.09626,0.34672],[0.1016,0.34672],[0.1016,0.36096],[0.12299,0.36096],[0.12299,0.37561],[0.13369,0.37561],[0.13369,0.3904],[0.13369,0.40481],[0.13369,0.419],[0.13369,0.43314],[0.13369,0.44899],[0.13369,0.46308],[0.13369,0.47774],[0.16578,0.47774],[0.16578,0.493],[0.20321,0.493],[0.20321,0.50741],[0.22995,0.50741],[0.22995,0.5215],[0.22995,0.53564],[0.25668,0.53564],[0.25668,0.54994],[0.3369,0.54994],[0.3369,0.56403],[0.3369,0.57828],[0.35294,0.57828],[0.35294,0.59263],[0.35829,0.59263],[0.35829,0.60704],[0.37433,0.60704],[0.37433,0.62134],[0.40107,0.62134],[0.40107,0.63619],[0.40107,0.6506],[0.40642,0.6506],[0.40642,0.6648],[0.40642,0.67945],[0.4492,0.67945],[0.4492,0.69663],[0.48663,0.69663],[0.48663,0.71382],[0.48663,0.72835],[0.49733,0.72835],[0.49733,0.7427],[0.51872,0.7427],[0.51872,0.75711],[0.55615,0.75711],[0.5615,0.75711],[0.5615,0.77153],[0.58289,0.77153],[0.58289,0.78606],[0.58289,0.80015],[0.59893,0.80015],[0.59893,0.81456],[0.60428,0.81456],[0.60428,0.8288],[0.61497,0.8288],[0.61497,0.84333],[0.62032,0.84333],[0.62032,0.85774],[0.62032,0.87189],[0.69519,0.87189],[0.69519,0.88598],[0.74332,0.88598],[0.74332,0.90007],[0.74332,0.91432],[0.7861,0.91432],[0.7861,0.92873],[0.82353,0.92873],[0.82353,0.94332],[0.82888,0.94332],[0.82888,0.95741],[0.91979,0.95741],[0.91979,0.9715],[0.91979,0.98565],[0.91979,1.0],[1.0,1.0]],[[0.0,0.0],[0.0,0.01441],[0.0,0.0285],[0.00535,0.0285],[0.00535,0.04291],[0.00535,0.05701],[0.0107,0.05701],[0.0107,0.07125],[0.0107,0.08534],[0.0107,0.1],[0.0107,0.11424],[0.0107,0.12834],[0.02139,0.12834],[0.02139,0.14258],[0.03209,0.14258],[0.03209,0.15784],[0.03209,0.17208],[0.03743,0.17208],[0.03743,0.18644],[0.05348,0.18644],[0.05348,0.20053],[0.06952,0.20053],[0.06952,0.21478],[0.07487,0.21478],[0.08021,0.21478],[0.08021,0.22887],[0.08021,0.2434],[0.08021,0.25754],[0.08556,0.25754],[0.08556,0.27184],[0.08556,0.28867],[0.09091,0.28867],[0.09091,0.30352],[0.09626,0.30352],[0.09626,0.3183],[0.10695,0.3183],[0.10695,0.33239],[0.11765,0.33239],[0.11765,0.3617],[0.11765,0.376],[0.14439,0.376],[0.14439,0.39024],[0.14439,0.40439],[0.16043,0.40439],[0.16043,0.41858],[0.16043,0.43443],[0.18182,0.43443],[0.18182,0.44884],[0.18182,0.46308],[0.2246,0.46308],[0.2246,0.47723],[0.2246,0.49188],[0.22995,0.49188],[0.22995,0.50618],[0.24064,0.50618],[0.24064,0.52059],[0.25668,0.52059],[0.25668,0.53585],[0.29412,0.53585],[0.29412,0.54994],[0.30481,0.54994],[0.30481,0.56713],[0.3369,0.56713],[0.3369,0.58137],[0.35829,0.58137],[0.35829,0.59573],[0.35829,0.61014],[0.40642,0.61014],[0.40642,0.62479],[0.4385,0.62479],[0.4385,0.63888],[0.45989,0.63888],[0.45989,0.65329],[0.46524,0.65329],[0.46524,0.67048],[0.47059,0.67048],[0.47059,0.68533],[0.47594,0.68533],[0.47594,0.69963],[0.47594,0.71382],[0.47594,0.72835],[0.50267,0.72835],[0.50267,0.7426],[0.50802,0.7426],[0.50802,0.75695],[0.51337,0.75695],[0.51337,0.77136],[0.53476,0.77136],[0.53476,0.7855],[0.54011,0.7855],[0.54011,0.79991],[0.55615,0.79991],[0.55615,0.81432],[0.5615,0.81432],[0.5615,0.82842],[0.56684,0.82842],[0.56684,0.84283],[0.57219,0.84283],[0.57219,0.85736],[0.63636,0.85736],[0.63636,0.87189],[0.71658,0.87189],[0.71658,0.88598],[0.73797,0.88598],[0.73797,0.90007],[0.75401,0.90007],[0.75401,0.91432],[0.77005,0.91432],[0.77005,0.92873],[0.79679,0.92873],[0.79679,0.94282],[0.83957,0.94282],[0.83957,0.95691],[0.91444,0.95691],[0.91444,0.9715],[0.91444,0.98565],[0.93583,0.98565],[0.93583,1.0],[1.0,1.0]]],"hr":[[1.56141,1.27432,1.91318],[0.82488,0.49776,1.36699],[0.6937,0.54769,0.87864],[1.64151,1.16622,2.31052],[0.85928,0.65452,1.1281]]};
+const mm=matchMedia('(prefers-reduced-motion: reduce)');
+let on=!mm.matches;
+function motion(){
+ el('.hero').classList.toggle('beating',on);
+ el('#beat').textContent=on?'暂停心跳':'播放心跳';
+}
+el('#beat').onclick=()=>{on=!on;motion()};
+mm.addEventListener('change',()=>{on=!mm.matches;motion()});motion();
+const tones=['#526778','#006965','#2958bb'], pct=v=>(v*100).toFixed(1)+'%';
+const tx=(x,y,v,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+v+'</text>';
+const seg=(x1,y1,x2,y2,c='#d6e2e8',dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>';
+const dot=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" fill="'+c+'" r="4.5" stroke="white" stroke-width="1.5"/>';
+function curve(points,c,area=false){
+ return '<path fill="'+(area?c:'none')+'" stroke="'+(area?'none':c)+'" opacity="'+(area ? .12 : 1)+'" stroke-width="2" d="M'+points.map(([x,y])=>x.toFixed(2)+' '+y.toFixed(2)).join('L')+'"/>';
+}
+function frame(yTop,yStep,labels,suffix='%'){
+ let s='';
+ for(let n=0;n<=yTop;n+=yStep){
+  const y=196-n*180/yTop;
+  s+=seg(40,y,382,y)+tx(32,y+4,n+suffix,'end')
+ }
+ labels.forEach((v,i)=>{const x=40+342*i/(labels.length-1);s+=tx(x,215,v)});
+ return s;
+}
+function roc(){
+ let s=frame(100,25,['0%','25%','50%','75%','100%'])+seg(40,196,382,16,'#8096a6','5 4');
+ all('.keys button').forEach((btn,i)=>{
+  if(btn.getAttribute('aria-pressed')==='true')s+=curve(results.roc[i].map(([x,y])=>[40+x*342,196-y*180]),tones[i])
+ });
+ el('#roc').innerHTML=s+tx(208,240,'假阳性率')+'<text transform="translate(9,105) rotate(-90)" text-anchor="middle">敏感度</text>';
+}
+all('.keys button').forEach(btn=>btn.onclick=()=>{
+ const active=btn.getAttribute('aria-pressed')==='true';
+ if(active&&all('.keys button[aria-pressed=true]').length===1)return;
+ btn.setAttribute('aria-pressed',!active);roc()
+});roc();
+results.cal.forEach(([n,p,o,lo,hi],i)=>{
+ const b=document.createElement('button');
+ b.className='bar';
+ const group=['最低组','第 2 组','第 3 组','第 4 组','最高组'][i];
+ b.setAttribute('aria-label',pct(o)+' '+group+'，实际观察 '+pct(o)+'，平均预测 '+pct(p));
+ b.style.setProperty('--labelY',Math.max(o,p)/.006+'%');
+ b.innerHTML='<div><i style="height:'+p/0.006+'%"></i><i style="height:'+o/0.006+'%"></i><b>'+pct(o)+'</b></div><span>'+group+'</span>';
+ b.onclick=()=>{
+  all('.bar').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  el('#calNote').textContent=group+'共 '+n+' 人，平均预测死亡风险为 '+pct(p)+'，实际观察值为 '+pct(o)+'（Kaplan–Meier 估计，95% 置信区间 '+pct(lo)+' 至 '+pct(hi)+'）。';
+ };
+ el('.bars').append(b)
+});el('.bar:last-child').click();
+const names=[['年龄','每增加 10 岁'],['性别','男性相对女性'],['射血分数','每升高 10 个百分点'],['血清肌酐','每翻一倍'],['血钠','每升高 5 mEq/L']];
+const pos=x=>50+50*Math.log(x)/Math.log(2.5);
+el('#forest').innerHTML=results.hr.map(([v,lo,hi],i)=>{
+ const c=lo>1?'#ba4c22':hi<1?tones[1]:tones[0];
+ return '<div class="hr"><b>'+names[i][0]+'<small>'+names[i][1]+'</small></b><div class="hrLine" style="--lo:'+pos(lo)+'%;--len:'+(pos(hi)-pos(lo))+'%;--hr:'+pos(v)+'%;--tone:'+c+'"></div><b>'+v.toFixed(2)+'<small>'+lo.toFixed(2)+' – '+hi.toFixed(2)+'</small></b></div>'
+}).join('')+'<div class="hr hrAxis"><span>对数刻度</span><div><span>0.4</span><span>1</span><span>2.5</span></div><span></span></div>';
+function showDay(){
+ const day=+el('#day').value,x=i=>40+342*i/90,y=v=>196-300*v;
+ let graph=frame(60,15,[0,15,30,45,60,75,90])+seg(x(day),16,x(day),196,'#526778','3 3'),note='';
+ results.km.forEach((rows,i)=>{
+  const c=i?'#ba4c22':tones[1];
+  const stairs=k=>rows.flatMap((r,j)=>j?[[x(j),y(rows[j-1][k])],[x(j),y(r[k])]]:[[40,196]]);
+  const [v,l,h]=rows[day];
+  graph+=curve(stairs(1).concat(stairs(2).reverse()),c,true)+curve(stairs(0),c)+dot(x(day),y(v),c);
+  note+='<span>'+(i?'高':'低')+'肌酐组：<b>'+pct(v)+'</b>（95% CI '+pct(l)+' – '+pct(h)+'）</span>';
+ });
+ el('#whichDay').textContent='第 '+day+' 天';el('#kmNote').innerHTML=note;el('#km').innerHTML=graph;
+}
+el('#day').oninput=showDay;showDay();
+function decision(t,B,C){
+ const x=k=>40+342*k/30,y=v=>196-9*v;
+ let g=frame(20,5,['10%','15%','20%','25%','30%','35%','40%'],'')+seg(x(t-10),16,x(t-10),196,'#526778','3 3');
+ [B,C].forEach((a,i)=>{
+  g+=curve(crossings.map((r,k)=>[x(k),y(+r[5+i][3])]),tones[i+1])+dot(x(t-10),y(+a[3]),tones[i+1]);
+ });
+ el('#decision').innerHTML=g;
+ el('#counts').textContent=B[0]+' → '+C[0]+' 人';
+ const diff=+C[3]-B[3];
+ el('#netNote').textContent='阈值为 '+t+'% 时，加入血钠后每百人的净获益'+(Math.abs(diff)<.005?'相同。':(diff>0?'增加 ':'减少 ')+Math.abs(diff).toFixed(2)+'。')
+}
+function scrub(id,slider){
+ const graph=el(id),range=el(slider);
+ function update(e){
+  const rect=graph.getBoundingClientRect();
+  const f=((e.clientX-rect.left)*400/rect.width-40)/342;
+  range.value=Math.round(+range.min+f*(range.max-range.min));range.oninput();
+ }
+ graph.onpointerdown=e=>{graph.setPointerCapture(e.pointerId);update(e)};
+ graph.onpointermove=e=>{if(graph.hasPointerCapture(e.pointerId))update(e)}
+}
+scrub('#decision','#cut');scrub('#km','#day');
 const textA=el('#metricNote').textContent;
 function change(i){
  const places=i?4:3,min=i ? .12 : .45,width=i ? .12 : .4;
@@ -248,7 +455,7 @@ all('.mode button').forEach((b,i)=>b.onclick=()=>change(i));change(0);
 const slider=el('#cut');
 function setCut(){
  const t=Number(slider.value),[enter,leave,dead,alive,early,B,C]=crossings[t-10];
- el('#pct').textContent=t+'%';slider.setAttribute('aria-valuetext',t+'%');
+ decision(t,B,C);el('#pct').textContent=t+'%';slider.setAttribute('aria-valuetext',t+'%');
  all('.presets button').forEach(b=>b.setAttribute('aria-pressed',parseInt(b.textContent)===t));
  all('tbody tr').forEach((r,i)=>[B,C].forEach((a,j)=>r.cells[j+1].textContent=a[i]));
  el('#cross').textContent='阈值为 '+t+'% 时，加入血钠后有 '+enter+' 人进入名单，'+leave+' 人退出。'+(enter+leave?'这 '+(enter+leave)+' 人中，'+[dead?dead+' 人在 90 天内死亡':'',alive?alive+' 人存活至第 90 天':'',early?early+' 人提前结束随访':''].filter(Boolean).join('，')+'。':'');
