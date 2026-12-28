@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="杨济丞的临床数据分析课程项目。基于 UCI 心力衰竭队列，比较两种 Cox 模型对 90 天死亡风险的预测表现。">
+  <meta name="color-scheme" content="light">
+  <title>心力衰竭患者的90天死亡风险预测 · 杨济丞</title>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --ink: #152f32;
+      --muted: #4f6566;
+      --line: #cbd7d2;
+      --teal: #09655f;
+      --warm: #b34231;
+      --serif: Georgia, "Songti SC", STSong, SimSun, "Noto Serif CJK SC", serif;
+      --sans: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font: 16px/1.8 var(--sans); color: var(--ink); background: var(--bg);
+      font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+    }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    a { color: var(--teal); text-underline-offset: .22em; }
+    a:hover { color: var(--warm); }
+    a:focus-visible, button:focus-visible { outline: 3px solid #bf4d36; outline-offset: 4px; }
+    header, main, footer { width: min(1100px, 90%); margin: 0 auto; }
+    header, nav, .brand, .byline, .section-title, .tab-list, footer {
+      display: flex; align-items: center; flex-wrap: wrap;
+    }
+    header, footer { justify-content: space-between; gap: 10px; }
+    header { padding: 19px 0; border-bottom: 1px solid var(--line); }
+    header a, footer a { text-decoration: none; }
+    .brand { gap: 10px; color: var(--ink); font-weight: 700; letter-spacing: .04em; }
+    nav { gap: clamp(16px, 3vw, 40px); font-size: .9rem; }
+    nav a { color: var(--muted); padding: 5px 0; }
+    .hero {
+      display: grid; grid-template-columns: 1.15fr .85fr; align-items: center;
+      padding: clamp(32px, 4.6vw, 60px) 0 clamp(30px, 3.5vw, 48px);
+    }
+    .kicker {
+      display: flex; align-items: center; gap: 12px; color: var(--teal); font-weight: 650;
+      font-size: .8rem; letter-spacing: .12em;
+    }
+    .kicker::before { content: ""; height: 2px; width: 32px; background: var(--teal); }
+    h1 { margin: 16px 0 20px; font: 700 clamp(2.7rem, 5vw, 4.05rem)/1.24 var(--serif); letter-spacing: -.035em; }
+    h1 em { font-size: 1.13em; font-style: normal; color: var(--warm); margin-right: .055em; }
+    .dek { font-size: clamp(1rem, 1.5vw, 1.18rem); max-width: 29em; text-wrap: pretty; }
+    .byline { gap: 12px; margin-top: 22px; font-size: .9rem; color: var(--muted); }
+    .byline a { font-weight: 650; }
+    .byline span { padding-left: 12px; border-left: 1px solid var(--line); line-height: 1.3; }
+    .heart { width: 100%; max-height: 350px; display: block; }
+    .findings {
+      background: #103d3d; color: #fff; display: grid; grid-template-columns: 1fr 1fr 1fr;
+      padding: 26px 0; border-top: 3px solid #397e76;
+    }
+    .stat { padding: 0 clamp(16px, 3vw, 40px); }
+    .stat + .stat { border-left: 1px solid #46706d; }
+    .stat dt { font-size: .88rem; color: #d7ebe6; }
+    .stat dd { font: 500 clamp(2rem, 3.6vw, 3.2rem)/1.2 Georgia, serif; margin: 4px 0; }
+    .stat small { display: block; font-size: .8rem; color: #c6ddd9; }
+    section { padding: clamp(36px, 5vw, 64px) 0; }
+    section + section { border-top: 1px solid var(--line); }
+    .section-title { gap: 16px; margin-bottom: 18px; }
+    .num { font: italic 1.5rem Georgia, serif; color: var(--warm); }
+    h2 { font: 700 clamp(1.45rem, 2.6vw, 2rem)/1.4 var(--serif); }
+    h3 { margin-bottom: 10px; font-size: 1.02rem; }
+    .lead { max-width: 53em; margin-bottom: 26px; }
+    .tab-list { gap: 4px 18px; margin: 0 0 14px; border-bottom: 1px solid var(--line); }
+    .tab-list[hidden], [hidden] { display: none; }
+    .tab-list button {
+      cursor: pointer; color: var(--muted); background: none; border: 0; padding: 10px 2px;
+      border-bottom: 3px solid transparent; font: 600 .95rem/1.5 var(--sans);
+    }
+    .tab-list button[aria-selected="true"] { color: var(--teal); border-bottom-color: var(--teal); }
+    .tab-list button:hover { color: var(--warm); }
+    .plot { background: white; margin: 0; padding: 16px; }
+    .plot img { display: block; margin: auto; width: 100%; height: auto; }
+    .plot a { display: block; cursor: zoom-in; }
+    figcaption { color: var(--muted); font-size: .92rem; max-width: 59em; margin: 14px auto 0; }
+    .chart-link { display: inline-block; font-size: .84rem; margin-top: 10px; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 6%; }
+    .columns p, .method p { color: var(--muted); font-size: .96rem; }
+    .columns p + p { margin-top: 10px; }
+    .method { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 21% 1fr; gap: 18px; }
+    .method h3 { margin-bottom: 0; }
+    .method:last-child { border-bottom: 0; padding-bottom: 0; }
+    .sources { margin-top: 30px; color: var(--muted); font-size: .88rem; }
+    footer { border-top: 1px solid var(--line); font-size: .85rem; padding: 22px 0 40px; color: var(--muted); }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; position: relative; }
+      h1 { font-size: clamp(1.9rem, 7.1vw, 3.15rem); }
+      .heart { position: absolute; right: 0; width: 30%; top: 58px; }
+      .dek { max-width: 100%; }
+      .columns, .method { grid-template-columns: 1fr; gap: 20px; }
+      .method { gap: 6px; }
+      .findings { padding: 20px 0; }
+      .stat { padding: 0 12px; }
+      .stat dt, .stat small { font-size: .78rem; }
+      .stat dd { font-size: clamp(1.45rem, 4.6vw, 2rem); }
+      .plot { padding: 6px; }
+      .tab-list { gap: 0 12px; }
+      .tab-list button { font-size: .875rem; }
+    }
+    @media (max-width: 570px) {
+      header { padding: 14px 0 10px; }
+      nav { width: 100%; justify-content: space-between; gap: 4px; font-size: .83rem; }
+      .hero { padding-top: 26px; }
+      h1 { font-size: clamp(1.85rem, 8.8vw, 2.75rem); }
+      .heart { display: none; }
+      .findings { padding: 6px 18px; grid-template-columns: 1fr; }
+      .stat {
+        display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto;
+        align-items: center; padding: 10px 0; column-gap: 6px;
+      }
+      .stat dt { font-size: .86rem; font-weight: 600; }
+      .stat dd { grid-area: 1/2/3/3; font-size: 1.9rem; }
+      .stat + .stat { border: 0; border-top: 1px solid #46706d; }
+      .byline { margin-top: 14px; }
+      .section-title { gap: 10px; }
+      .num { font-size: 1.25rem; }
+    }
+    @media print {
+      .tab-list, nav, .chart-link { display: none; }
+      .plot[hidden] { display: block; }
+      .plot, .method, .findings { break-inside: avoid; }
+      .findings, .stat dt, .stat small { background: none; color: black; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <a class="brand" href="#top">
+      <svg width="35" height="26" viewBox="0 0 36 26" aria-hidden="true">
+        <path d="M1 14h7l4-7 6 16L23 3l4 11h8" stroke="#09655f" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      临床数据分析
+    </a>
+    <nav aria-label="项目导航">
+      <a href="#results">模型表现</a>
+      <a href="#cohort">数据与方法</a>
+      <a href="#limits">局限与来源</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <p class="kicker">课程项目 · 生存分析</p>
+        <h1>心力衰竭患者的<br><em>90</em>天死亡风险预测</h1>
+        <p class="dek">在年龄和性别之外，加入射血分数、血清肌酐和血钠，能否更好地识别短期死亡风险较高的患者？</p>
+        <p class="byline"><a href="https://yjc-jicheng.github.io/zh/">杨济丞</a><span>UCI 心力衰竭队列</span></p>
+      </div>
+      <svg class="heart" viewBox="0 0 440 350" aria-hidden="true" fill="none">
+        <defs>
+          <pattern id="hatch" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
+            <path d="M0 0V5" stroke="#9b3c2b" stroke-width=".85" opacity=".6"/>
+          </pattern>
+          <pattern id="grain" width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r=".65" fill="#197166" opacity=".52"/>
+          </pattern>
+          <linearGradient id="myocardium" x2=".98" y2=".36">
+            <stop stop-color="#d87860"/><stop offset=".4" stop-color="#f8c4ac"/><stop offset=".75" stop-color="#ffe7d2"/><stop offset="1" stop-color="#eca88d"/>
+          </linearGradient>
+          <linearGradient id="vein" x2=".9" y2=".35">
+            <stop stop-color="#5b9e96"/><stop offset=".5" stop-color="#d3e4d9"/><stop offset="1" stop-color="#86b9ae"/>
+          </linearGradient>
+        </defs>
+        <g stroke="#669990">
+          <circle cx="227" cy="175" r="149" opacity=".40"/>
+          <circle cx="227" cy="175" r="157" stroke-dasharray="1 6.85" stroke-width="6" opacity=".43"/>
+          <circle cx="227" cy="175" r="129" opacity=".25"/>
+          <path d="M227 8v15m0 304v15M59 175h16m304 0h16" stroke-width="1.8"/>
+          <path d="M4 184H48l8-7 8 7h18l10-17 9 41 13-78 16 54H440" stroke-width="1.5" opacity=".65"/>
+        </g>
+        <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+          <path d="M137 138Q115 113 121 68L149 65Q146 102 164 116L169 159Z" fill="url(#vein)" stroke="#265e5e"/>
+          <ellipse cx="135" cy="66" rx="14" ry="4.6" transform="rotate(-6 135 66)" fill="#417f79" stroke="#265e5e"/>
+          <path d="M269 129L296 115L303 130L278 143M272 145L306 131L311 147L277 160" fill="#e7a48b" stroke="#913e32"/>
+          <path d="M190 151C183 134 173 118 159 110Q143 104 126 107L124 90Q146 79 169 90L183 93Q176 74 168 62L182 56Q195 67 199 81L199 47L214 47L215 76Q223 66 228 51L242 56Q239 72 232 84C257 89 267 111 269 140L236 149Q236 112 212 116C199 118 211 139 221 151Z" fill="url(#myocardium)" stroke="#944333"/>
+          <path d="M179 87Q201 100 205 109M200 88Q236 93 247 119M169 96Q149 90 128 96M221 85Q235 83 251 101" stroke="#a75848" stroke-width="1.15"/>
+          <g fill="#893627" stroke="#8e4034">
+            <ellipse cx="175" cy="59" rx="7.8" ry="2.8" transform="rotate(-25 175 59)"/>
+            <ellipse cx="206.5" cy="47" rx="7.5" ry="2.8"/>
+            <ellipse cx="235" cy="53.5" rx="7.5" ry="2.8" transform="rotate(20 235 53)"/>
+          </g>
+          <path d="M244 139C264 124 289 134 302 166C321 215 320 282 299 301C284 315 243 301 213 287C186 276 156 261 138 239C117 212 113 181 126 152C135 131 166 124 181 139C200 153 225 155 244 139Z" fill="url(#myocardium)" stroke="#873d34" stroke-width="2.6"/>
+          <path d="M126 152C106 196 127 251 194 278Q248 306 284 306Q228 285 209 254C175 210 193 201 170 185L149 166Z" fill="url(#hatch)"/>
+          <path d="M145 114Q155 98 173 108Q193 116 195 146L200 172L168 176C150 151 155 138 145 114Z" fill="url(#myocardium)" stroke="#873d34"/>
+          <path d="M208 171Q191 155 194 135Q196 112 222 106L285 91L290 110Q244 120 238 127C221 145 241 153 244 165Z" fill="url(#vein)" stroke="#265e5e"/>
+          <ellipse cx="287.5" cy="100.5" rx="5" ry="10" transform="rotate(-15 287.5 100.5)" fill="#417f79" stroke="#265e5e"/>
+          <path d="M203 148Q198 121 223 114L277 99M216 144Q213 127 234 118" stroke="#417f79" stroke-width="1.15"/>
+          <path d="M124 182C106 162 119 126 140 123Q155 119 170 134C171 146 193 141 191 159Q191 168 178 166C153 156 136 174 124 182Z" fill="url(#vein)" stroke="#265e5e"/>
+          <path d="M121 169Q122 135 141 131M124 178Q135 151 159 155" stroke="#478e83" stroke-width="1.3"/>
+          <path d="M236 158C240 141 253 135 267 138Q281 141 285 158Q267 153 256 163Z" fill="#ce7768" stroke="#944333"/>
+          <g stroke="#a35041" stroke-width="1.3">
+            <path d="M135 200Q143 241 198 266M134 219Q150 250 186 265M133 188Q151 187 164 201M144 196Q155 221 179 230M186 239Q194 253 209 261M291 167Q313 195 309 241M282 171Q305 200 301 242M280 185Q294 207 294 220M285 277Q294 262 295 243M295 286Q304 274 306 253M245 282Q262 294 284 296"/>
+          </g>
+          <defs>
+            <path id="coronary" d="M127 185C144 165 163 166 188 174Q204 179 222 171Q246 156 265 167Q281 171 293 186M203 176C204 199 227 201 232 218C237 236 227 241 247 260Q254 270 272 286M211 194Q193 199 177 217L167 231M194 203Q180 204 165 199M232 218Q247 205 251 190M237 248Q248 236 257 237L277 231M242 254Q233 262 222 259M253 267L256 284M255 165Q268 176 266 193"/>
+          </defs>
+          <use href="#coronary" stroke="#893b31" stroke-width="5.5"/>
+          <use href="#coronary" stroke="#ffe8d4" stroke-width="2.2"/>
+          <path d="M216 178Q225 184 235 204M229 189L237 185M177 217Q181 231 192 236M257 237L262 228M269 230L278 219M227 262L219 270M263 280L281 280M249 190L244 181M265 191L276 200" stroke="#893b31" stroke-width="1.5"/>
+        </g>
+        <circle cx="287" cy="215" r="23" fill="url(#grain)" opacity=".65"/>
+      </svg>
+    </div>
+    <dl class="findings" aria-label="研究结果摘要">
+      <div class="stat">
+        <dt>队列人数</dt>
+        <dd>299</dd>
+        <small>90 天内记录死亡 69 例</small>
+      </div>
+      <div class="stat">
+        <dt>扩展模型 · 90 天 AUC</dt>
+        <dd>0.686</dd>
+        <small>基础模型 0.633 · 越高越好</small>
+      </div>
+      <div class="stat">
+        <dt>扩展模型 · Brier 分数</dt>
+        <dd>0.1667</dd>
+        <small>基础模型 0.1698 · 越低越好</small>
+      </div>
+    </dl>
+    <section id="results" aria-labelledby="results-title">
+      <div class="section-title">
+        <span class="num" aria-hidden="true">01</span>
+        <h2 id="results-title">模型表现</h2>
+      </div>
+      <p class="lead">加入射血分数、肌酐和血钠后，AUC 提高 0.053，Brier 分数降低 0.0031。两项差值的 95% 区间均包含 0，本队列尚不能证实预测表现有稳定改善。</p>
+      <div class="tab-list" role="tablist" aria-label="选择分析图" hidden>
+        <button type="button" id="roc-tab" role="tab" aria-selected="true" aria-controls="roc">区分度</button>
+        <button type="button" id="calibration-tab" role="tab" aria-selected="false" aria-controls="calibration" tabindex="-1">校准度</button>
+        <button type="button" id="km-tab" role="tab" aria-selected="false" aria-controls="km" tabindex="-1">肌酐分组</button>
+      </div>
+      <figure id="roc" class="plot" role="tabpanel" aria-labelledby="roc-tab">
+        <a href="roc.png" aria-label="查看两模型 ROC 曲线原图"><img src="roc.png" alt="基础与扩展 Cox 模型的 90 天 ROC 曲线，使用逆删失概率加权。" width="1650" height="1000"></a>
+        <figcaption><strong>能否把风险较高的人排在前面？</strong> 横轴是假阳性率，纵轴是真阳性率。曲线越靠近左上角，模型越能区分在 90 天内死亡的患者和存活至该时点的患者。
+          <br><a class="chart-link" href="roc.png">查看 ROC 原图 ↗</a>
+        </figcaption>
+      </figure>
+      <figure id="calibration" class="plot" role="tabpanel" aria-labelledby="calibration-tab">
+        <a href="calibration.png" aria-label="查看五组校准原图"><img src="calibration.png" alt="按扩展模型预测风险分成五组，比较各组平均预测风险与观察到的 90 天死亡概率。" width="1650" height="1000"></a>
+        <figcaption><strong>预测概率与观察值相差多少？</strong> 按扩展模型给出的风险从低到高分为五组。点在对角线上方表示模型低估了风险，下方表示高估。每组样本有限，应结合不确定性解读。
+          <br><a class="chart-link" href="calibration.png">查看校准原图 ↗</a>
+        </figcaption>
+      </figure>
+      <figure id="km" class="plot" role="tabpanel" aria-labelledby="km-tab">
+        <a href="km.png" aria-label="查看按血清肌酐分组的累积死亡概率曲线原图"><img src="km.png" alt="按基线血清肌酐是否超过 1.5 mg/dL 分组，展示随访前 90 天的累积死亡概率。" width="1650" height="1000"></a>
+        <figcaption><strong>肌酐分组的死亡概率如何随时间变化？</strong> 按基线血清肌酐是否超过 1.5 mg/dL 分组，用 1 减去 Kaplan–Meier 生存率估计累积死亡概率。90 天估计值分别为 41.1%（较高组）和 18.7%（较低组）。分组仅用于描述队列，不能据此判断因果关系。预测模型保留肌酐的连续信息。
+          <br><a class="chart-link" href="km.png">查看累积死亡概率原图 ↗</a>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="cohort" aria-labelledby="cohort-title">
+      <div class="section-title">
+        <span class="num" aria-hidden="true">02</span>
+        <h2 id="cohort-title">数据与方法</h2>
+      </div>
+      <div class="method">
+        <h3>随访与右删失</h3>
+        <p>UCI 公开数据集包含 299 名心力衰竭患者的记录。以随访起点为时间零点，90 天内记录到死亡的 69 人计为事件。随访不足 90 天且未记录死亡的 43 人按最后随访时间右删失，不将其当作已存活 90 天。其余 187 人在第 90 天时仍存活。</p>
+      </div>
+      <div class="method">
+        <h3>预测变量</h3>
+        <p>基础 Cox 模型使用年龄和性别。扩展模型加入射血分数、血清肌酐和血钠。肌酐按以 2 为底的对数转换。随访时长与死亡标记只用于确定结局，不作为基线预测变量。</p>
+      </div>
+      <div class="method">
+        <h3>内部验证</h3>
+        <p>采用一次分层五折交叉验证。每轮用四折拟合，在剩余一折上预测 90 天死亡风险。每名患者的预测都来自未使用其本人记录训练的模型。Cox 模型用 Efron 方法处理同一时间发生的多个事件。</p>
+      </div>
+      <div class="method">
+        <h3>模型评估</h3>
+        <p>汇总折外预测后，以逆删失概率加权（IPCW）计算 90 天 AUC 和 Brier 分数。AUC 衡量风险排序的区分度，Brier 分数衡量预测概率与实际结局之间的均方误差。固定折外预测，按患者配对重抽样 2,000 次。AUC 差值区间为 −0.013 至 0.122，Brier 差值区间为 −0.0180 至 0.0121；未计入重新拟合的不确定性。另用分组校准图检查预测概率与观察值是否一致。</p>
+      </div>
+    </section>
+    <section id="limits" aria-labelledby="limits-title">
+      <div class="section-title">
+        <span class="num" aria-hidden="true">03</span>
+        <h2 id="limits-title">解读边界与数据来源</h2>
+      </div>
+      <div class="columns">
+        <div>
+          <h3>结果适用于哪些人？</h3>
+          <p>这是一个小样本公开队列的内部验证结果。患者构成、医疗条件和治疗方案可能与其他医院不同。需要在独立队列中重新检查区分度和校准度，才能判断模型能否推广。</p>
+        </div>
+        <div>
+          <h3>结果依赖哪些假设？</h3>
+          <p>Cox 模型假设各预测变量的风险比随时间保持稳定。若提前结束随访的患者与其余患者存在系统性差异，删失校正仍可能有偏。项目仅用于课程分析，不提供个人诊疗建议。</p>
+        </div>
+      </div>
+      <p class="sources">数据来源：<a href="https://archive.ics.uci.edu/dataset/519/heart+failure+clinical+records">UCI Machine Learning Repository · Heart Failure Clinical Records</a>（2020），<a href="https://doi.org/10.24432/C5Z89R">DOI: 10.24432/C5Z89R</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 许可再分析。<br>
+        队列原始研究：Ahmad 等，<a href="https://doi.org/10.1371/journal.pone.0181001" lang="en">Survival analysis of heart failure patients: A case study</a>，<i>PLOS ONE</i>，2017。</p>
+    </section>
+  </main>
+  <footer>
+    <span>杨济丞 · 临床数据分析课程项目</span>
+    <a href="#top">返回顶部 ↑</a>
+  </footer>
+  <script>
+    const list = document.querySelector('[role="tablist"]');
+    const tabs = [...list.querySelectorAll('button')];
+    function select(tab) {
+      for (const item of tabs) {
+        const active = item === tab;
+        item.setAttribute('aria-selected', String(active));
+        item.tabIndex = active ? 0 : -1;
+        document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+      }
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', event => {
+        const target = {
+          ArrowRight: tabs[(i + 1) % tabs.length],
+          ArrowLeft: tabs[(i + tabs.length - 1) % tabs.length],
+          Home: tabs[0],
+          End: tabs[tabs.length - 1]
+        }[event.key];
+        if (!target) return;
+        event.preventDefault();
+        select(target);
+        target.focus();
+      });
+    });
+    select(tabs[0]);
+    list.hidden = false;
+  </script>
+</body>
+</html>
