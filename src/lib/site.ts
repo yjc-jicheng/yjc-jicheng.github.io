@@ -23,7 +23,6 @@ export type Site = {
   bio: Bi;
   email: string;
   links: Record<string, string>;
-  research: { id: string; title: Bi; summary: Bi; detail: Bi; figure?: string }[];
   news: { date: string | Date; text: Bi }[];
   og_image: string;
 };

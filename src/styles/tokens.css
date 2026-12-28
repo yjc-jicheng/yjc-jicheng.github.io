@@ -181,3 +181,11 @@ pre { background: var(--paper-2); padding: var(--sp-4); border-radius: var(--rad
   a { color: #000; text-decoration: none; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #555; }
 }
+
+/* 论文图谱：插图与同组索引共享色板 */
+.paper-map { --shine: #fff; --branch: 2rem; --node: 0.5rem; --illustration: 4.5rem; }
+.liver { --tone: #953f37; --mid: #dc7361; --light: #ffd7b8; }
+.heart { --tone: #95264c; --mid: #e4597a; --light: #ffcad1; }
+.lung { --tone: #14646c; --mid: #48aaa6; --light: #d2f5e9; }
+.skin { --tone: #875022; --mid: #e8a460; --light: #ffe3bd; }
+.other { --tone: #325c83; --mid: #86accf; --light: #d3ebff; }

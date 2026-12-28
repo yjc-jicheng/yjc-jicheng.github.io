@@ -4,6 +4,7 @@ import { site, cv, t as tr, href, filled } from '@/lib/site';
 import { T } from '@/i18n/ui';
 import { getCollection } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import PaperMap from '@/components/PaperMap.astro';
 import PubEntry from '@/components/PubEntry.astro';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -59,7 +60,6 @@ const fmt = (d: string | Date) => new Date(d).toISOString().slice(0, 10);
       <ul class="stats">
         <li><strong>{allPubs.length}</strong> {t.papers}</li>
         <li><strong>{nFirst}</strong> {t.first_cofirst}</li>
-        <li><strong>{site.research.length}</strong> {t.research_areas}</li>
       </ul>
     </div>
 
@@ -81,15 +81,7 @@ const fmt = (d: string | Date) => new Date(d).toISOString().slice(0, 10);
           </section>
         )}
         <p>{tr(site.bio, lang)}</p>
-        <h2>{t.summary}</h2>
-        <ul class="interests">
-          {site.research.map((line) => (
-            <li>
-              <a href={href(lang, '/research') + '#' + line.id}>{tr(line.title, lang)}</a>{lang === 'zh' ? '。' : '. '}
-              {tr(line.summary, lang)}
-            </li>
-          ))}
-        </ul>
+        <PaperMap lang={lang} papers={allPubs} />
         {cv.education?.length > 0 && (
           <section id="education">
             <h2>{t.education}</h2>

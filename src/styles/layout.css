@@ -91,14 +91,11 @@
   padding: var(--sp-4); margin-bottom: var(--sp-5);
 }
 .news h2 { display: flex; align-items: center; gap: var(--sp-2); margin: 0 0 var(--sp-2); }
-.dated, .interests { margin: 0; padding: 0; }
+.dated { margin: 0; padding: 0; }
 .dated { list-style: none; }
 .dated li { display: grid; gap: var(--sp-3); grid-template-columns: 5.5rem 1fr; }
-.dated li + li, .interests li + li { margin-top: var(--sp-2); }
+.dated li + li { margin-top: var(--sp-2); }
 .dated time, .period { font-size: var(--step--1); line-height: 1.75; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.interests { list-style: circle; padding-left: var(--sp-6); }
-.interests li { padding-left: var(--sp-1); }
-.interests a { font-weight: 600; }
 .all-pubs { margin: var(--sp-5) 0 0; }
 .section { margin-top: var(--sp-6); }
 .section > h2 {
@@ -146,36 +143,6 @@
   white-space: nowrap; font-weight: 500;
 }
 .year-head { margin: var(--sp-6) 0 var(--sp-4); padding-bottom: var(--sp-2); border-bottom: var(--border); }
-
-/* ---------- 图集 ---------- */
-.fig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: var(--sp-8) var(--sp-6); }
-.fig-card { margin: 0; }
-.fig-card button {
-  display: block; width: 100%; padding: 0; background: var(--paper-2);
-  border: var(--border); border-radius: var(--radius-lg); cursor: zoom-in; overflow: hidden;
-  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
-}
-.fig-card button:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--accent); }
-.fig-card img { width: 100%; display: block; }
-.fig-card figcaption { margin-top: var(--sp-3); }
-.fig-card .credit { color: var(--ink-3); font-size: var(--step--2); display: block; margin-top: var(--sp-1); }
-
-dialog.lightbox { border: none; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; }
-dialog.lightbox::backdrop { background: oklch(0% 0 0 / 0.72); }
-dialog.lightbox img { max-width: 92vw; max-height: 80vh; border-radius: var(--radius); background: var(--paper); }
-dialog.lightbox figcaption { color: var(--lightbox-caption); max-width: 60ch; margin-top: var(--sp-3); font-size: var(--step--1); }
-dialog.lightbox .close { position: absolute; top: var(--sp-2); right: var(--sp-2); }
-
-/* ---------- 研究 / 项目 ---------- */
-.line {
-  display: grid; gap: var(--sp-6); padding: var(--sp-6); margin: 0 0 var(--sp-4);
-  background: var(--surface-2); border: var(--border); border-radius: var(--radius-lg);
-}
-.line:last-child { margin-bottom: 0; }
-@media (min-width: 52em) { .line { grid-template-columns: 1fr 24rem; gap: var(--sp-12); align-items: start; } }
-.line h2, .line h3, .cv-group h2 { margin-top: 0; }
-.line h2 { font: 600 var(--step-1)/var(--leading-tight) var(--font-sans); }
-.line img { width: 100%; border: var(--border); border-radius: var(--radius); background: var(--paper-2); }
 
 /* ---------- CV ---------- */
 .cv-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-6); }

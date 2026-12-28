@@ -18,7 +18,9 @@
   doi: "10.1097/ST9.0000000000000136"
   selected: true
   topics: ["proteomics", "ferroptosis", "liver injury"]
-  figure: "generated/volcano"
+  map:
+    group: liver
+    label: { en: "Ferroptosis in acetaminophen-induced liver injury", zh: "对乙酰氨基酚诱导的肝损伤与铁死亡" }
   links: { pdf: "", code: "", data: "" }
   abstract:
     en: >
@@ -49,7 +51,9 @@
   doi: "10.3390/ph19020251"
   selected: false
   topics: ["proteomics", "network pharmacology", "liver fibrosis"]
-  figure: "generated/network"
+  map:
+    group: liver
+    label: { en: "PPARγ/GPX4 signaling in liver fibrosis", zh: "肝纤维化与 PPARγ/GPX4 信号通路" }
   links: { pdf: "", code: "", data: "" }
   abstract:
     en: >
@@ -79,7 +83,9 @@
   doi: "10.3390/molecules31010062"
   selected: false
   topics: ["proteomics", "skin barrier"]
-  figure: "generated/spatial"
+  map:
+    group: skin
+    label: { en: "Peony flower extract and skin barrier injury", zh: "牡丹花提取物与皮肤屏障损伤" }
   links: { pdf: "", code: "", data: "" }
   abstract:
     en: >
@@ -108,7 +114,9 @@
   doi: ""
   selected: true
   topics: ["proteomics", "transcriptomics", "machine learning"]
-  figure: "generated/volcano"
+  map:
+    group: liver
+    label: { en: "PI3K/AKT signaling in acute liver injury", zh: "急性肝损伤与 PI3K/AKT 信号通路" }
   links: { pdf: "", code: "", data: "" }
   abstract:
     en: >
@@ -138,7 +146,9 @@
   doi: "10.3390/ph18101494"
   selected: true
   topics: ["multi-omics", "acute lung injury"]
-  figure: "generated/network"
+  map:
+    group: lung
+    label: { en: "Harpagide and acute lung injury", zh: "哈巴苷与急性肺损伤" }
   links: { pdf: "", code: "", data: "" }
   abstract:
     en: >
@@ -168,7 +178,9 @@
   doi: "10.1016/j.jep.2025.119741"
   selected: false
   topics: ["MALDI-MSI", "lipidomics", "heart failure"]
-  figure: "generated/spatial"
+  map:
+    group: heart
+    label: { en: "Lipid imaging of ventricular remodeling", zh: "心室重构的脂质成像" }
   links: { pdf: "", code: "", data: "" }
   abstract:
     en: >
@@ -196,7 +208,9 @@
   doi: ""
   selected: false
   topics: ["urinary proteomics", "heart failure"]
-  figure: "generated/workflow"
+  map:
+    group: heart
+    label: { en: "Urinary proteomics in heart failure", zh: "心力衰竭的尿液蛋白质组学综述" }
   links: { pdf: "", code: "", data: "" }
   abstract:
     en: >

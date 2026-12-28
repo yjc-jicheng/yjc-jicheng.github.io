@@ -1,0 +1,56 @@
+---
+const { group } = Astro.props as { group: string };
+const fill = 'url(#tone-' + group + ')';
+---
+<svg viewBox="0 0 96 88" width="80" height="74" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id={'tone-' + group} x1="0" x2=".75" y1="0" y2="1">
+      <stop stop-color="var(--light)" />
+      <stop offset="1" stop-color="var(--mid)" />
+    </linearGradient>
+  </defs>
+  {group === 'liver' && (
+    <>
+      <path fill={fill} d="M10 67C3 53 8 27 25 20Q40 12 58 19Q67 22 83 22C96 21 89 32 81 38C70 48 60 44 52 51Q45 57 37 58C24 59 17 83 10 67Z"/>
+      <path fill="currentColor" opacity=".35" stroke="none" d="M11 68C22 57 29 52 41 51S59 42 71 40Q80 38 89 28C75 50 65 39 50 53C29 66 32 52 18 71Q14 73 11 68"/>
+      <path d="M55 19C59 33 48 35 54 49M51 41Q40 50 30 47M50 43Q42 52 43 61"/>
+      <path fill="var(--light)" d="M34 53C24 50 19 59 24 62S33 60 34 53L46 46"/>
+      <path stroke="var(--shine)" opacity=".65" stroke-width="3" d="M15 41Q20 23 39 22M62 25l13 2"/>
+    </>
+  )}
+  {group === 'heart' && (
+    <>
+      <path d="M31 39Q29 21 45 21T60 36M43 21l-2-10M51 20l2-10M57 22l6-8" stroke-width="9"/>
+      <path d="M31 39Q29 21 45 21T60 36M43 21l-2-10M51 20l2-10M57 22l6-8" stroke="var(--mid)" stroke-width="5.5"/>
+      <path d="M27 34L22 17L30 15L34 29Q42 30 41 37L60 33C78 37 80 69 73 80Q68 86 45 77C24 71 12 59 18 44Q18 34 27 34Z" fill={fill}/>
+      <path d="M38 45Q41 32 49 30Q58 23 75 22L75 30Q57 30 54 42L53 45M18 51Q27 39 42 46Q51 48 57 42T71 40" fill="var(--light)"/>
+      <path d="M46 46C45 56 57 56 56 66L61 77M47 53l-13 7M37 59l-6-1M55 61q10-3 11-11M57 68l-9 1M60 56l7-1"/>
+      <path d="M24 53Q25 61 38 68M70 47Q75 57 71 70" stroke="var(--shine)" stroke-width="3" opacity=".65"/>
+    </>
+  )}
+  {group === 'lung' && (
+    <>
+      <path d="M44 10h8v23l14 12-4 5-14-11-14 11-4-5 14-12Z" fill="var(--light)"/>
+      <path d="M45 16h6M45 22h6M45 28h6"/>
+      {[false,true].map(mirror => (
+        <g transform={mirror ? 'translate(96 0) scale(-1 1)' : undefined}>
+          <path fill={fill} d="M38 22C31 15 17 36 12 51S5 82 19 76Q29 71 38 71C48 69 40 53 41 43Q41 26 38 22Z"/>
+          <path d="M43 38L26 53L21 64M31 49L30 36M32 46L22 45M27 53l7 7M29 56l-11 1M31 48L37 50"/>
+          <path stroke="var(--shine)" opacity=".7" stroke-width="3" d="M16 50Q19 39 28 30"/>
+        </g>
+      ))}
+    </>
+  )}
+  {group === 'skin' && (
+    <>
+      <path fill="var(--light)" d="M9 36L59 22L87 35L86 64L37 80L9 65Z"/>
+      <path fill={fill} d="M9 31L58 17L87 30V53L37 69L9 54Z"/>
+      <path d="M9 43L37 56L87 41M9 38L37 51L87 36M37 45V80"/>
+      <path fill="var(--light)" d="M9 31L58 17L87 30L37 45Z"/>
+      {[0,1,2,3,4].map(i=><circle cx={44+i*9} cy={72-i*2.9} r="3" fill="var(--mid)" stroke-width="1"/>)}
+      <path d="M27 32Q26 17 20 13M40 36Q38 23 34 17M51 29Q50 16 43 10M68 29Q67 18 61 12" stroke-width="2.6"/>
+      <path d="M49 48q-1 14 4 11t1-12M66 42q-1 15 4 11t1-12" fill="var(--light)"/>
+    </>
+  )}
+  {group === 'other' && <path d="M20 12h56v64H20zM30 31h36M30 42h36M30 53h22" fill={fill}/>}
+</svg>

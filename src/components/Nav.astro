@@ -2,7 +2,6 @@
 import type { Lang } from '@/lib/site';
 import { site, t as tr, href } from '@/lib/site';
 import { T } from '@/i18n/ui';
-import { getCollection } from 'astro:content';
 import ThemeToggle from './ThemeToggle.astro';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -12,10 +11,8 @@ const home = href(lang, '/');
 const items = [
   { href: home, label: t.nav_home },
   ...(site.news?.length ? [{ href: home + '#news', label: t.news }] : []),
-  { href: href(lang, '/research'), label: t.nav_research },
+  { href: home + '#paper-map', label: t.paper_map },
   { href: href(lang, '/publications'), label: t.nav_pubs },
-  ...((await getCollection('projects')).length ? [{ href: href(lang, '/research') + '#projects', label: t.projects }] : []),
-  { href: href(lang, '/figures'), label: t.nav_figures },
   { href: href(lang, '/cv'), label: t.nav_cv },
 ];
 const other: Lang = lang === 'zh' ? 'en' : 'zh';

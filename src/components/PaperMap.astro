@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '@/lib/site';
+import { href, t as tr } from '@/lib/site';
+import { T } from '@/i18n/ui';
+import Organ from './Organ.astro';
+import '@/styles/map.css';
+
+interface Props {
+  lang: Lang;
+  papers: CollectionEntry<'publications'>[];
+}
+const { lang, papers } = Astro.props;
+const t = T(lang);
+const years = papers.map(p => p.data.year);
+const groups = ['liver', 'heart', 'lung', 'skin', 'other'] as const;
+const states = [
+  ['published', t.published], ['in-press', t.in_press], ['preprint', t.preprint],
+] as const;
+---
+{papers.length > 0 && (
+  <figure class="paper-map" id="paper-map" aria-labelledby="map-title">
+    <figcaption>
+      <h2 id="map-title">{t.paper_map} <span>{Math.min(...years)}{Math.min(...years) !== Math.max(...years) && '–' + Math.max(...years)}</span></h2>
+      <span class="map-key">
+        {states.map(([state, label]) => {
+          const count = papers.filter(p => p.data.status === state).length;
+          return count > 0 && <span>{lang === 'zh' ? label + ' ' + count + ' 篇' : count + ' ' + label}</span>;
+        })}
+      </span>
+    </figcaption>
+    {groups.map(group => {
+      const rows = papers.filter(p => (p.data.map?.group ?? 'other') === group)
+        .sort((a, b) => b.data.year - a.data.year);
+      return rows.length > 0 && (
+        <div class={'organ-group ' + group}>
+          <h3><Organ group={group} /><span>{t[group]}</span></h3>
+          <ul>
+            {rows.map(({ id, data }) => (
+              <li>
+                <a href={href(lang, '/publications/' + id)} title={data.title}>
+                  <span>
+                    <strong>{tr(data.map?.label, lang) || data.title}</strong>
+                    <span class="map-venue">{data.venue_short || data.venue} · <span class="map-role">{tr(data.role, lang)}</span>
+                      {data.status !== 'published' && <b> · {data.status === 'in-press' ? t.in_press : t.preprint}</b>}
+                    </span>
+                  </span>
+                  <span class="map-year">{data.year}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </figure>
+)}

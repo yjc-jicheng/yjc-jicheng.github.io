@@ -5,9 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/make-figures.mjs && astro build",
+    "build": "astro build",
     "preview": "astro preview",
-    "figures": "node scripts/make-figures.mjs",
     "check": "astro check"
   },
   "dependencies": {

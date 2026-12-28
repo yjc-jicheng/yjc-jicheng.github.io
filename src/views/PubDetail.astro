@@ -50,13 +50,6 @@ const jsonld = {
     </p>
   )}
 
-  {d.figure && (
-    <figure>
-      <img src={`/img/${d.figure}.svg`} width="1200" height="800" alt="" role="presentation"
-           style="width:100%;border:var(--border);border-radius:var(--radius);background:var(--paper-2)" />
-    </figure>
-  )}
-
   {filled(tr(d.abstract, lang)) && (
     <section class="section">
       <h2>{t.abstract}</h2>
