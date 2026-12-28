@@ -16,83 +16,122 @@ const nFirst = allPubs.filter((p) => /first/i.test(p.data.role?.en ?? '')).lengt
 const awards = cv.awards ?? [];
 const news = (site.news ?? []).slice(0, 3);
 const emailHref = 'mailto:' + site.email.replace(' [at] ', '@');
-const hasMeta = filled(site.links?.orcid) || filled(site.links?.scholar);
 const fmt = (d: string | Date) => new Date(d).toISOString().slice(0, 10);
 ---
-<Base lang={lang}>
-  <section class="intro">
-    <div>
-      <h1>{tr(site.name, lang)}</h1>
-      <p class="intro__tagline">{tr(site.tagline, lang)}</p>
-      <p class="intro__affil">{tr(site.affiliation, lang)}</p>
-      <p>{tr(site.bio, lang)}</p>
-
-      <ul class="hero-stats">
-        <li><strong>{allPubs.length}</strong><span>{t.papers}</span></li>
-        <li><strong>{nFirst}</strong><span>{t.first_cofirst}</span></li>
-        <li><strong>{site.research.length}</strong><span>{t.research_areas}</span></li>
+<Base lang={lang} home>
+  <div class="home">
+    <div class="panel profile">
+      <h1>
+        <span lang="en">{site.name.en}</span>
+        <span lang="zh-CN">{site.name.zh}</span>
+      </h1>
+      <img src="/img/portrait.jpg" width="800" height="1120" alt={tr(site.name, lang)} fetchpriority="high" />
+      <div class="profile-info">
+        {tr(site.tagline, lang).split(' · ').map((part) => <span>{part}</span>)}
+        <a href={href(lang, '/cv')}>{tr(site.affiliation, lang)}</a>
+        <a class="email" href={emailHref}>
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/>
+          </svg>
+          {site.email.replace(' [at] ', '@')}
+        </a>
+      </div>
+      <div class="profile-links">
+        {filled(site.links.github) && (
+          <a href={site.links.github}>
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.3 1.2a11.5 11.5 0 0 1 5.8 0c2.3-1.6 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/>
+            </svg>
+            GitHub
+          </a>
+        )}
+        {filled(site.links.cv_pdf) && (
+          <a href={site.links.cv_pdf}>
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+              <path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h8"/>
+            </svg>
+            {t.cv_pdf}
+          </a>
+        )}
+        {filled(site.links.orcid) && <a href={site.links.orcid}>ORCID</a>}
+        {filled(site.links.scholar) && <a href={site.links.scholar}>Google Scholar</a>}
+      </div>
+      <ul class="stats">
+        <li><strong>{allPubs.length}</strong> {t.papers}</li>
+        <li><strong>{nFirst}</strong> {t.first_cofirst}</li>
+        <li><strong>{site.research.length}</strong> {t.research_areas}</li>
       </ul>
+    </div>
 
-      <div class="hero-links">
-        <a class="btn" href={emailHref}>{t.email}</a>
-        {filled(site.links?.github) && <a class="btn btn--ghost" href={site.links.github} rel="noopener">GitHub</a>}
-        {filled(site.links?.cv_pdf) && <a class="btn btn--ghost" href={site.links.cv_pdf}>{t.cv_download}</a>}
+    <div class="home-content">
+      <div class="panel overview">
+        {news.length > 0 && (
+          <section id="news" class="news">
+            <h2>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <path d="M3 8h6l11-5v16L9 14H3zM9 8v6M5 14l2 7h4l-2-7M20 9a2 2 0 0 1 0 4"/>
+              </svg>
+              {t.news}
+            </h2>
+            <ul class="dated">
+              {news.map((n) => (
+                <li><time datetime={fmt(n.date)}>{fmt(n.date)}</time><span>{tr(n.text, lang)}</span></li>
+              ))}
+            </ul>
+          </section>
+        )}
+        <p>{tr(site.bio, lang)}</p>
+        <h2>{t.summary}</h2>
+        <ul class="interests">
+          {site.research.map((line) => (
+            <li>
+              <a href={href(lang, '/research') + '#' + line.id}>{tr(line.title, lang)}</a>{lang === 'zh' ? '。' : '. '}
+              {tr(line.summary, lang)}
+            </li>
+          ))}
+        </ul>
+        {cv.education?.length > 0 && (
+          <section id="education">
+            <h2>{t.education}</h2>
+            <ul class="dated">
+              {cv.education.map((row) => (
+                <li>
+                  <span class="period">{row.period}</span>
+                  <span><strong>{tr(row.what, lang)}</strong>{lang === 'zh' ? '，' : ', '}{tr(row.where, lang)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
 
-      {hasMeta && (
-        <ul class="meta-list">
-          {filled(site.links?.orcid) && <li><span class="k">ORCID</span><a href={site.links.orcid}>{site.links.orcid.replace(/^https?:\/\//, '')}</a></li>}
-          {filled(site.links?.scholar) && <li><span class="k">Scholar</span><a href={site.links.scholar}>profile</a></li>}
-        </ul>
+      {pubs.length > 0 && (
+        <section class="panel section">
+          <h2>{t.selected_pubs}</h2>
+          <ul class="pubs">
+            {pubs.map((p) => (<PubEntry pub={p} lang={lang} />))}
+          </ul>
+          <p class="all-pubs"><a href={href(lang, '/publications')}>{t.all_pubs} →</a></p>
+        </section>
+      )}
+
+      {awards.length > 0 && (
+        <section class="panel section" id="awards">
+          <h2>{t.awards}</h2>
+          <ul class="award-list">
+            {awards.map((a) => (
+              <li class="award">
+                <span class="award__year">{a.period}</span>
+                <div>
+                  <strong>{tr(a.what, lang)}</strong>
+                  {filled(tr(a.where, lang)) && <span class="award__where">{tr(a.where, lang)}</span>}
+                  {filled(tr(a.note, lang)) && <span class="award__note">{tr(a.note, lang)}</span>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
-    <figure class="intro__figure intro__portrait">
-      <img src="/img/portrait.jpg" width="800" height="1120" alt={lang === 'zh'
-        ? '杨济丞的证件照'
-        : 'Portrait of Jicheng Yang'} />
-      <figcaption>
-        <strong>{tr(site.name, lang)}</strong>
-        <span>{tr(site.tagline, lang)}</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  {news.length > 0 && (
-    <section class="section">
-      <h2>{t.news}</h2>
-      <ul class="meta-list">
-        {news.map((n) => (
-          <li><time class="k" datetime={fmt(n.date)}>{fmt(n.date)}</time><span>{tr(n.text, lang)}</span></li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  {pubs.length > 0 && (
-    <section class="section">
-      <h2>{t.selected_pubs}</h2>
-      <ul class="pubs">
-        {pubs.map((p) => (<PubEntry pub={p} lang={lang} />))}
-      </ul>
-      <p style="margin-top: var(--sp-6)"><a href={href(lang, '/publications')}>{t.all_pubs} →</a></p>
-    </section>
-  )}
-
-  {awards.length > 0 && (
-    <section class="section" id="awards">
-      <h2>{t.awards}</h2>
-      <ul class="award-list">
-        {awards.map((a) => (
-          <li class="award">
-            <span class="award__year">{a.period}</span>
-            <div>
-              <strong>{tr(a.what, lang)}</strong>
-              {filled(tr(a.where, lang)) && <span class="award__where">{tr(a.where, lang)}</span>}
-              {filled(tr(a.note, lang)) && <span class="award__note">{tr(a.note, lang)}</span>}
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+  </div>
 </Base>

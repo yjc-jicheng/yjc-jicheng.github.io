@@ -14,9 +14,9 @@ const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (awa
 <Base lang={lang} title={t.nav_research}>
   <h1>{t.research_lines}</h1>
   {(site.research ?? []).map((line) => (
-    <article class="line">
+    <article class="line" id={line.id}>
       <div>
-        <h3>{tr(line.title, lang)}</h3>
+        <h2>{tr(line.title, lang)}</h2>
         <p><strong>{tr(line.summary, lang)}</strong></p>
         <p>{tr(line.detail, lang)}</p>
       </div>
@@ -27,10 +27,10 @@ const rendered = await Promise.all(projects.map(async (p) => ({ p, Content: (awa
   ))}
 
   {rendered.length > 0 && (
-    <section class="section">
+    <section class="section" id="projects">
       <h2>{t.projects}</h2>
       {rendered.map(({ p, Content }) => (
-        <article class="line">
+        <article class="line" id={p.id}>
           <div>
             <h3>{tr(p.data.title, lang)}</h3>
             <p class="pub__venue">{p.data.period}{p.data.role && <> · {p.data.role}</>}{p.data.stack.length > 0 && <> · {p.data.stack.join(', ')}</>}</p>

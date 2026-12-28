@@ -18,7 +18,7 @@ const groups: [string, CvEntry[]][] = [
   <div class="cv-head">
     <div>
       <h1>{t.nav_cv}</h1>
-      <p class="intro__affil">{tr(site.name, lang)} · {tr(site.affiliation, lang)} · {site.email}</p>
+      <p class="cv-affil">{tr(site.name, lang)} · {tr(site.affiliation, lang)} · {site.email}</p>
       {filled(site.links?.cv_pdf) && (
         <p class="no-print"><a class="icon-btn" href={site.links.cv_pdf}>{t.cv_download}</a></p>
       )}
@@ -29,7 +29,7 @@ const groups: [string, CvEntry[]][] = [
 
   {groups.filter(([, rows]) => rows.length > 0).map(([name, rows]) => (
     <section class="cv-group">
-      <h2 style="font-size: var(--step--1); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); border-bottom: var(--border); padding-bottom: var(--sp-2)">{name}</h2>
+      <h2>{name}</h2>
       {rows.map((r) => (
         <div class="cv-row">
           <span class="period">{r.period}</span>
@@ -45,7 +45,7 @@ const groups: [string, CvEntry[]][] = [
 
   {(cv.skills ?? []).length > 0 && (
     <section class="cv-group">
-      <h2 style="font-size: var(--step--1); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); border-bottom: var(--border); padding-bottom: var(--sp-2)">{t.skills}</h2>
+      <h2>{t.skills}</h2>
       {cv.skills.map((g) => (
         <div class="cv-row">
           <span class="period">{tr(g.group, lang)}</span>

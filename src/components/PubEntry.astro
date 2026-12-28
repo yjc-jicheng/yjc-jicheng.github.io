@@ -24,8 +24,7 @@ const links: [string, string][] = [
   <p class="pub__authors" set:html={d.authors
     .map((a: string) => (a === d.me ? `<b>${a}</b>` : a))
     .join(', ')} />
-  <p class="pub__venue"><em>{bits[0]}</em>{bits.length > 1 && <>, {bits.slice(1).join(', ')}</>}</p>
-  <span class="pub__year tabular">{d.year}</span>
+  <p class="pub__venue"><em>{bits[0]}</em>{bits.length > 1 && <>, {bits.slice(1).join(', ')}</>} ({d.year})</p>
   {links.length > 0 && (
     <span class="pub__links">
       {links.map(([label, url]) => (<a href={url} rel="noopener">{label}</a>))}

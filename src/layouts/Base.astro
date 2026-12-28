@@ -9,6 +9,7 @@ import Footer from '@/components/Footer.astro';
 
 interface Props {
   lang: Lang;
+  home?: boolean;
   title?: string;
   description?: string;
   /** 论文详情页传入，用于输出 Google Scholar 的 citation_* 标签 */
@@ -45,7 +46,7 @@ const person = {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#94070a" />
+    <link rel="preload" href="/fonts/oswald-latin-700.woff2" as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
@@ -85,9 +86,9 @@ const person = {
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
+    <Nav lang={lang} />
     <div class="wrap">
-      <Nav lang={lang} />
-      <main id="main"><slot /></main>
+      <main id="main" class:list={{page: !Astro.props.home}}><slot /></main>
       <Footer lang={lang} />
     </div>
   </body>

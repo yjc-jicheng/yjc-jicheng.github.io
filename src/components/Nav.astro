@@ -2,31 +2,58 @@
 import type { Lang } from '@/lib/site';
 import { site, t as tr, href } from '@/lib/site';
 import { T } from '@/i18n/ui';
+import { getCollection } from 'astro:content';
 import ThemeToggle from './ThemeToggle.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = T(lang);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const home = href(lang, '/');
 const items = [
-  { href: href(lang, '/'), label: t.nav_home },
+  { href: home, label: t.nav_home },
+  ...(site.news?.length ? [{ href: home + '#news', label: t.news }] : []),
   { href: href(lang, '/research'), label: t.nav_research },
   { href: href(lang, '/publications'), label: t.nav_pubs },
+  ...((await getCollection('projects')).length ? [{ href: href(lang, '/research') + '#projects', label: t.projects }] : []),
   { href: href(lang, '/figures'), label: t.nav_figures },
   { href: href(lang, '/cv'), label: t.nav_cv },
 ];
 const other: Lang = lang === 'zh' ? 'en' : 'zh';
-const switchTo = href(other, path.replace(/^\/zh/, '') || '/');
-const isCurrent = (h: string) => (h === '/' ? path === '/' || path === '/zh' : path.startsWith(h));
+const switchTo = path === '/404' ? href(other, '/') : href(other, path.replace(/^\/zh/, '') || '/');
+const isCurrent = (h: string) => path === h || (h !== home && path.startsWith(h + '/'));
 ---
-<header class="site-head">
-  <a class="site-head__name" href={href(lang, '/')}>{tr(site.name, lang)}</a>
-  <nav class="site-nav" aria-label={t.nav_home}>
-    {items.map((i) => (
-      <a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</a>
-    ))}
-  </nav>
-  <div class="site-tools">
-    <a class="icon-btn" href={switchTo} hreflang={other} rel="alternate">{t.lang_switch}</a>
-    <ThemeToggle lang={lang} />
+<header class="site-head no-print">
+  <div class="wrap head-row">
+    <a class="site-head__name" href={home}>{tr(site.name, lang)}</a>
+    <button hidden id="menu-toggle" class="icon-btn" aria-expanded="false" aria-controls="menu" aria-label={t.menu}>
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 4h16M2 10h16M2 16h16"/>
+      </svg>
+    </button>
+    <nav class="site-nav" id="menu" aria-label={t.menu}>
+      {items.map((i) => (
+        <a href={i.href} aria-current={isCurrent(i.href) ? 'page' : undefined}>{i.label}</a>
+      ))}
+    </nav>
+    <div class="site-tools">
+      <a class="language" href={switchTo} lang={other} hreflang={other} rel="alternate">{t.lang_switch}</a>
+      <ThemeToggle lang={lang} />
+    </div>
   </div>
 </header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle')!;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+  toggle.hidden = false;
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  });
+  menu.addEventListener('click', close);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+</script>
